@@ -302,11 +302,11 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
       <div class="prev" id="mPrev"></div>
       <button class="btn red" id="mLoad" style="width:100%">טען לאפליקציה</button>
     </div>
-    <div class="sec-t">סנכרון: מחשב ← מסופון</div>
+    <div class="sec-t">סנכרון בין מחשב למסופון</div>
     <div class="info syncst"><i id="sDot"></i><span id="syncState">לא מוגדר חיבור</span></div>
     <div class="fld"><label for="sRepo">מאגר נתונים</label><input id="sRepo" class="ltr" placeholder="avieotok/dead-stock-data" autocomplete="off" spellcheck="false"></div>
     <div class="fld"><label for="sTok">טוקן</label><input id="sTok" type="password" class="ltr" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>
-    <div class="acts"><button class="btn sec" type="button" id="sSave">שמור ובדוק</button><button class="btn sec" type="button" id="sPull">משוך עכשיו</button></div>
+    <div class="acts"><button class="btn sec" type="button" id="sSave">שמור ובדוק</button><button class="btn sec" type="button" id="sPull">רענן עכשיו</button></div>
     <button class="btn blue" type="button" id="sPush" style="width:100%">שלח רשימה למסופון</button>
     <label class="chk"><input type="checkbox" id="sAuto">שליחה אוטומטית מיד אחרי טעינת קובץ</label>
     <div class="fld"><label for="sCode">קוד חיבור</label><input id="sCode" class="ltr" placeholder="במסופון: לחץ כאן וסרוק את ה־QR" autocomplete="off" spellcheck="false"></div>
@@ -346,7 +346,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const WORK_KEYS=new Set(['dm_log','dm_moves','dm_done','dm_sales','dm_skip']);let applyingRemote=false,onWorkChange=null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(!applyingRemote&&WORK_KEYS.has(k)&&onWorkChange)onWorkChange();return true}catch(e){return false}}};
 const norm=v=>{let s=String(v??'').trim().replace(/\s+/g,'');if(/^\d+\.0+$/.test(s))s=s.replace(/\.0+$/,'');if(/^\d+$/.test(s))s=s.replace(/^0+(?=\d)/,'');return s.toUpperCase()};
 const fmtN=n=>(n===''||n==null)?'—':(typeof n==='number'?n.toLocaleString('he-IL',{maximumFractionDigits:2}):String(n));
 const now=()=>{const d=new Date();return d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
@@ -512,9 +513,9 @@ function renderSale(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-delsale]');if(!b)return;const x=sales.find(s=>s.id===b.dataset.delsale);if(!x)return;
   ask('ביטול מכירה',`לבטל מכירה של ${fmtN(x.qty)} יח׳ ${x.sku}? הכמות תחזור למשטח.`,'בטל מכירה',()=>{sales=sales.filter(s=>s!==x);store.set('dm_sales',sales);renderSale();renderQuery()})});
 $('saleForm').addEventListener('submit',ev=>{ev.preventDefault();saleScan($('saleManual').value);$('saleManual').value='';$('saleManual').blur();refocus()});
-$('saleExport').onclick=()=>{
+$('saleExport').onclick=async()=>{
   if(!db){toast('אין רשימה טעונה');return}
-  if(typeof XLSX==='undefined'){toast('ספריית האקסל לא נטענה');return}
+  if(!(await ensureXLSX()))return;
   const keys=Object.keys(handled).filter(k=>db.items[k]);
   if(!keys.length&&!sales.length){toast('אין פריטים במשטח');return}
   const order=keys.map(k=>[k,db.items[k]]).sort((a,b)=>(a[1].row||1e9)-(b[1].row||1e9));
@@ -529,8 +530,23 @@ $('saleExport').onclick=()=>{
   add(summary,'כל המשטח',[16,44,20,14,14]);
   add(detail,'פירוט מכירות',[20,16,44,10,22]);
   const d=new Date(),p=n=>String(n).padStart(2,'0');
-  try{XLSX.writeFile(out,`מכירות_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`);toast(`יוצאו ${sales.length} מכירות`)}catch(e){toast('הייצוא נכשל: '+e.message)}
+  await saveBook(out,`מכירות_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,`יוצאו ${sales.length} מכירות`);
 };
+/* ---------- excel helpers ---------- */
+let xlP=null;
+function ensureXLSX(){if(typeof XLSX!=='undefined')return Promise.resolve(true);
+  if(!xlP)xlP=new Promise(res=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js';sc.onload=()=>res(typeof XLSX!=='undefined');sc.onerror=()=>{xlP=null;res(false)};document.head.appendChild(sc)});
+  return xlP.then(ok=>{if(!ok)toast('ספריית האקסל לא נטענה — בדוק חיבור לאינטרנט');return ok})}
+async function saveBook(out,name,msg){
+  try{
+    const data=XLSX.write(out,{bookType:'xlsx',type:'array'});
+    const file=new File([data],name,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:name});toast(msg||'הקובץ שותף');return}catch(e){if(e&&e.name==='AbortError')return}
+    }
+    XLSX.writeFile(out,name);toast(msg||'הקובץ נשמר בהורדות');
+  }catch(e){toast('הייצוא נכשל: '+e.message)}
+}
 function renderStats(){
   $('stScan').textContent=log.length;
   const hk=new Set(log.filter(l=>l.hit).map(l=>l.key));const hd=[...hk].filter(k=>handled[k]).length;
@@ -612,9 +628,9 @@ const chips=(id,set)=>$(id).querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
 chips('qChips',f=>{qF=f;renderQuery()});chips('lChips',f=>{lF=f;renderLog()});
 
 /* ---------- export / clear ---------- */
-$('exportBtn').onclick=()=>{
+$('exportBtn').onclick=async()=>{
   if(!log.length){toast('אין סריקות לייצוא');return}
-  if(typeof XLSX==='undefined'){toast('ספריית האקסל לא נטענה');return}
+  if(!(await ensureXLSX()))return;
   const scans=log.map(l=>({'זמן':l.t,'מק"ט':l.sku,'תיאור':l.desc,'כמות':l.qty,'מיקום':l.loc,'כמות להעברה':l.hit?(moves[l.key]??''):'','סטטוס':l.hit?(handled[l.key]?'טופל':'ממתין להעברה'):'לא ברשימה'}));
   const seen={},cnt={},lastT={};log.filter(l=>l.hit).forEach(l=>{cnt[l.key]=(cnt[l.key]||0)+1;lastT[l.key]=l.t;seen[l.key]=l});
   const moveRows=[];Object.entries(seen).forEach(([k,l])=>{const it=db&&db.items[k]||l;[{row:it.row,qty:it.qty,loc:it.loc},...(it.extra||[])].forEach((x,i)=>moveRows.push({'מק"ט':it.sku,'תיאור':it.desc,'כמות (עמודה F)':x.qty,'כמות להעברה':i===0?(moves[k]??''):'','מיקום':x.loc,'שורה בגיליון':x.row||'','מס׳ סריקות':cnt[k],'סריקה אחרונה':lastT[k],'סטטוס טיפול':handled[k]?'טופל':'ממתין','הועבר בתאריך':handled[k]?handled[k].t:'','נמכר':i===0&&handled[k]?soldOf(k):'','נשאר במשטח':i===0&&handled[k]?availOf(k):'','הערה':it.added?'נוסף ידנית':''}))});
@@ -630,12 +646,12 @@ $('exportBtn').onclick=()=>{
   if(addedRows.length)add(addedRows,'נוספו לרשימה',[16,40,10,14,13,20]);
   add(todo,'ברשימה - טרם טופלו',[16,40,14,14,12]);
   const d=new Date(),p=n=>String(n).padStart(2,'0');
-  try{XLSX.writeFile(out,`סריקת_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`);toast('הקובץ נשמר בהורדות')}catch(e){toast('הייצוא נכשל: '+e.message)}
+  await saveBook(out,`סריקת_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,'הקובץ נשמר בהורדות');
 };
-$('todoBtn').onclick=()=>{
+$('todoBtn').onclick=async()=>{
   if(!db){toast('אין רשימה טעונה');return}
   if(!db.raws){toast('יש לטעון את קובץ האקסל מחדש בפאנל המפתח');return}
-  if(typeof XLSX==='undefined'){toast('ספריית האקסל לא נטענה');return}
+  if(!(await ensureXLSX()))return;
   const done=new Set(Object.keys(handled));
   const list=[];Object.entries(db.items).forEach(([k,it])=>{if(done.has(k))return;[{row:it.row,loc:it.loc},...(it.extra||[])].forEach(x=>list.push({row:x.row,loc:x.loc}))});
   if(!list.length){toast('כל הפריטים ברשימה טופלו');return}
@@ -650,7 +666,7 @@ $('todoBtn').onclick=()=>{
   const out=XLSX.utils.book_new();out.Workbook={Views:[{RTL:true}]};
   XLSX.utils.book_append_sheet(out,ws,String(db.sheet||'גיליון1').slice(0,31));
   const d=new Date(),p=n=>String(n).padStart(2,'0');
-  try{XLSX.writeFile(out,`לא_טופלו_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`);toast(`יוצאו ${list.length} שורות שלא טופלו`)}catch(e){toast('הייצוא נכשל: '+e.message)}
+  await saveBook(out,`לא_טופלו_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,`יוצאו ${list.length} שורות שלא טופלו`);
 };
 /* ---------- add item ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;openAdd(b.dataset.add)});
@@ -664,6 +680,7 @@ $('addForm').addEventListener('submit',e=>{
   const qv=$('aQty').value,qty=qv===''?'':+qv,desc=$('aDesc').value.trim(),loc=$('aLoc').value.trim();
   db.items[k]={sku,desc,qty,loc,row:null,extra:[],added:true,addedAt:now()};
   if(!store.set('dm_items',db))toast('אזהרה: הזיכרון במכשיר מלא');
+  if(onWorkChange)onWorkChange();
   for(const l of log)if(l.key===k)Object.assign(l,{hit:true,added:true,sku,desc,qty,loc,row:'',extra:[]});
   if(qty!=='')moves[k]=qty;store.set('dm_moves',moves);store.set('dm_log',log);
   if(last&&last.key===k)last=log.filter(l=>l.key===k).pop();
@@ -671,9 +688,10 @@ $('addForm').addEventListener('submit',e=>{
   $('addOv').classList.remove('on');beep([[1400,.12],[1800,.2]]);toast(`${sku} נוסף לרשימה`);renderAll();refocus();
 });
 /* ---------- export updated list (same structure as loaded file) ---------- */
-$('fullBtn').onclick=()=>{
+$('fullBtn').onclick=async()=>{
   if(!db){toast('אין רשימה טעונה');return}
   if(!db.raws||!db.cols){toast('יש לטעון את קובץ האקסל מחדש בפאנל המפתח');return}
+  if(!(await ensureXLSX()))return;
   const dec=v=>v&&typeof v==='object'&&v.$d?new Date(v.$d):v;
   const c=db.cols,ext=db.locFilled;
   const rowsN=Object.keys(db.raws).map(Number).sort((a,b)=>a-b);
@@ -689,12 +707,12 @@ $('fullBtn').onclick=()=>{
   const out=XLSX.utils.book_new();out.Workbook={Views:[{RTL:true}]};
   XLSX.utils.book_append_sheet(out,ws,String(db.sheet||'גיליון1').slice(0,31));
   const d=new Date(),p=n=>String(n).padStart(2,'0');
-  try{XLSX.writeFile(out,`רשימה_מעודכנת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`);toast(`יוצאה הרשימה · ${added.length} פריטים שנוספו`)}catch(e){toast('הייצוא נכשל: '+e.message)}
+  await saveBook(out,`רשימה_מעודכנת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,`יוצאה הרשימה · ${added.length} פריטים שנוספו`);
 };
 /* ---------- comparison export: transferred vs items file ---------- */
-$('cmpBtn').onclick=()=>{
+$('cmpBtn').onclick=async()=>{
   if(!db){toast('אין רשימה טעונה');return}
-  if(typeof XLSX==='undefined'){toast('ספריית האקסל לא נטענה');return}
+  if(!(await ensureXLSX()))return;
   const seen=new Set(log.map(l=>l.key));
   const num=v=>typeof v==='number'?v:(v!==''&&v!=null&&!isNaN(+v)?+v:null);
   const rows=[],tot={items:0,fileQ:0,movedQ:0},cnt={};
@@ -719,7 +737,7 @@ $('cmpBtn').onclick=()=>{
   add(rows,'השוואה',[16,40,16,12,14,14,10,20,20]);
   add(rows.filter(r=>r['סטטוס']!=='הועבר במלואו'),'פערים',[16,40,16,12,14,14,10,20,20]);
   const d=new Date(),p=n=>String(n).padStart(2,'0');
-  try{XLSX.writeFile(out,`השוואה_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`);toast(`יוצאה השוואה · ${Object.keys(handled).length} פריטים הועברו`)}catch(e){toast('הייצוא נכשל: '+e.message)}
+  await saveBook(out,`השוואה_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,`יוצאה השוואה · ${Object.keys(handled).length} פריטים הועברו`);
 };
 const resetData=()=>{log=[];last=null;moves={};handled={};sales=[];saleKey=null;saleMsg=null;store.set('dm_sales',sales);skipped=[];force=null;rOk=null;rMsg=null;store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);renderAll();toast('הנתונים אופסו · רשימת האקסל נשארה')};
 $('resetBtn').onclick=()=>{if(!log.length&&!Object.keys(moves).length){toast('אין נתונים לאיפוס');return}ask('איפוס נתונים',`יימחקו ${log.length} סריקות, כל הכמויות להעברה, כל סימוני "טופל" ו־${sales.length} מכירות. רשימת האקסל שנטענה תישאר. מומלץ לייצא לאקסל לפני האיפוס.`,'אפס',resetData)};
@@ -736,7 +754,8 @@ function renderDevInfo(){if(typeof setSync==='function'&&$('sPush'))try{$('sPush
 const colName=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
 $('file').addEventListener('change',async ev=>{
   const f=ev.target.files[0]; if(!f)return;
-  if(typeof XLSX==='undefined'){toast('ספריית האקסל לא נטענה');return}
+  if(!(await ensureXLSX()))return;
+  if(!(await ensureXLSX()))return;
   $('fileName').textContent=f.name;
   try{
     const buf=await f.arrayBuffer();
@@ -878,11 +897,57 @@ async function pullList(manual){
     const data=JSON.parse(txt);
     sync.sha=j.sha;sync.at=now();
     if(data.by===devId||!data.db||!data.db.items){setSync('הרשימה במכשיר מעודכנת',true);return}
-    db=data.db;store.set('dm_items',db);last=null;force=null;renderAll();
+    const keep=addedItems();db=data.db;for(const [k,it] of Object.entries(keep))if(!db.items[k])db.items[k]=it;store.set('dm_items',db);last=null;force=null;renderAll();
     setSync(`התקבלה רשימה מהמחשב · ${sync.at}`,true);
     toast(`התקבלה רשימה חדשה מהמחשב · ${Object.keys(db.items).length.toLocaleString('he-IL')} פריטים`);beep([[1000,.1],[1400,.1],[1800,.15]]);vib([80,40,80]);
   }catch(e){setSync('הבדיקה נכשלה: '+e.message,false);if(manual)toast('המשיכה נכשלה')}
   finally{pulling=false}
+}
+const WORK_FILE='dead-stock-work.json';
+const addedItems=()=>db?Object.fromEntries(Object.entries(db.items).filter(([k,it])=>it.added)):{};
+let wTimer=null,wPushing=false,wAgain=false;
+onWorkChange=()=>{if(!sync.token||!sync.repo)return;clearTimeout(wTimer);wTimer=setTimeout(pushWork,2500)};
+async function pushWork(){
+  clearTimeout(wTimer);wTimer=null;
+  if(!sync.token||!sync.repo)return;
+  if(wPushing){wAgain=true;return}wPushing=true;
+  try{
+    for(let attempt=0;attempt<2;attempt++){
+      let sha;const g=await gh('/contents/'+WORK_FILE);
+      if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error(ghErr(g));
+      const payload={v:1,at:new Date().toISOString(),by:devId,log,moves,handled,sales,skipped,added:addedItems()};
+      const body={message:'נתוני עבודה '+now(),content:b64e(JSON.stringify(payload))};if(sha)body.sha=sha;
+      const r=await gh('/contents/'+WORK_FILE,{method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
+      if(r.status===409||r.status===422)continue;
+      if(!r.ok)throw new Error(ghErr(r));
+      const j=await r.json();sync.wsha=j.content.sha;sync.wat=now();setSync(`נתוני עבודה נשלחו ${sync.wat}`,true);break;
+    }
+  }catch(e){setSync('שליחת נתוני עבודה נכשלה: '+e.message,false)}
+  finally{wPushing=false;if(wAgain){wAgain=false;onWorkChange()}}
+}
+let wPulling=false;
+async function pullWork(manual){
+  if(!sync.token||!sync.repo||wPulling||wPushing||wTimer)return;wPulling=true;
+  try{
+    const r=await gh('/contents/'+WORK_FILE);
+    if(r.status===404){if(manual)toast('עדיין לא נשלחו נתוני עבודה');return}
+    if(!r.ok)throw new Error(ghErr(r));
+    const j=await r.json();
+    if(j.sha===sync.wsha)return;
+    let txt;if(j.content&&j.encoding==='base64')txt=b64d(j.content);else{const rr=await gh('/contents/'+WORK_FILE,{headers:{'Accept':'application/vnd.github.raw+json'}});txt=await rr.text()}
+    const d=JSON.parse(txt);sync.wsha=j.sha;
+    if(d.by===devId){store.set('dm_sync',sync);return}
+    applyingRemote=true;
+    try{
+      log=d.log||[];moves=d.moves||{};handled=d.handled||{};sales=d.sales||[];skipped=d.skipped||[];
+      store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);store.set('dm_sales',sales);store.set('dm_skip',skipped);
+      if(db&&d.added){for(const [k,it] of Object.entries(d.added))if(!db.items[k]||db.items[k].added)db.items[k]=it;store.set('dm_items',db)}
+    }finally{applyingRemote=false}
+    last=null;force=null;rOk=null;rMsg=null;saleKey=null;renderAll();
+    setSync(`עודכנו נתוני עבודה ממכשיר אחר · ${now()}`,true);
+    toast(`עודכנו נתונים מהמסופון · ${log.length} סריקות · ${Object.keys(handled).length} הועברו`);
+  }catch(e){if(manual)toast('משיכת נתוני עבודה נכשלה')}
+  finally{wPulling=false}
 }
 function applyCode(v){
   const m=String(v||'').trim().match(/^DSS1\|([^|\s]+)\|(\S+)$/);
@@ -892,15 +957,16 @@ function applyCode(v){
 $('sCode').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();applyCode($('sCode').value)}});
 $('sCode').addEventListener('change',()=>applyCode($('sCode').value));
 $('sSave').onclick=()=>{sync.repo=$('sRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');sync.token=$('sTok').value.trim();sync.sha='';if(!sync.repo||!sync.token){toast('חובה למלא מאגר וטוקן');return}fillSync();testConn()};
-$('sPull').onclick=()=>pullList(true);
+$('sPull').onclick=async()=>{await pullList(true);await pullWork(true)};
 $('sPush').onclick=()=>pushList();
 $('sAuto').onchange=()=>{sync.auto=$('sAuto').checked;store.set('dm_sync',sync)};
 $('sQrBox').addEventListener('toggle',renderSyncQr);
-setInterval(()=>{if(!document.hidden&&sync.token)pullList(false)},20000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sync.token)pullList(false)});
+const pollAll=async()=>{if(document.hidden||!sync.token)return;await pullList(false);await pullWork(false)};
+setInterval(pollAll,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll();else if(wTimer)pushWork()});
 $('testBeep').onclick=()=>{beep([[1400,.12],[1400,.12],[1800,.2]]);vib([120,60,120])};
 
-setMode(mode);renderAll();fillSync();if(sync.token)pullList(false);refocus();
+setMode(mode);renderAll();fillSync();if(sync.token)pollAll();refocus();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
