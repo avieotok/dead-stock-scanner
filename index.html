@@ -585,14 +585,17 @@ function handleScan(raw){
 }
 $('manualForm').addEventListener('submit',ev=>{ev.preventDefault();handleScan($('manual').value);$('manual').value='';$('manual').blur();refocus()});
 const trap=$('trap');let buf='',bt;
-trap.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key==='Tab'){ev.preventDefault();const v=buf+trap.value;buf='';trap.value='';handleScan(v)}});
+// סריקה נקלטת עם Enter/Tab, או אוטומטית אחרי הפסקה קצרה (כשהסורק לא שולח Enter)
+let tt2;const commitTrap=()=>{clearTimeout(tt2);const v=(buf+trap.value).trim();buf='';trap.value='';if(v.length>=3)handleScan(v)};
+trap.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key==='Tab'){ev.preventDefault();commitTrap()}});
+trap.addEventListener('input',()=>{clearTimeout(tt2);tt2=setTimeout(commitTrap,250)});
 // fallback buffer when nothing is focused (DataWedge keystroke output)
 document.addEventListener('keydown',ev=>{
   const a=document.activeElement;
   if(a===trap||busy())return;
   if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;
-  if(ev.key==='Enter'){if(buf){handleScan(buf);buf=''}return}
-  if(ev.key.length===1){buf+=ev.key;clearTimeout(bt);bt=setTimeout(()=>buf='',800)}
+  if(ev.key==='Enter'){clearTimeout(bt);if(buf){const v=buf;buf='';handleScan(v)}return}
+  if(ev.key.length===1){buf+=ev.key;clearTimeout(bt);bt=setTimeout(()=>{const v=buf.trim();buf='';if(v.length>=3)handleScan(v)},250)}
 });
 const busy=()=>['devOv','dlgOv','addOv'].some(id=>$(id).classList.contains('on'));
 function refocus(){setTimeout(()=>{const a=document.activeElement;if(busy())return;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a!==trap)return;if(cur==='scan'||cur==='sale')try{trap.focus({preventScroll:true})}catch(e){}},120)}
