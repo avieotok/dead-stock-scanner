@@ -1,6 +1,6 @@
 // שומר את האפליקציה במכשיר כך שתיפתח גם בלי אינטרנט.
 // בכל עדכון גרסה — להעלות את המספר.
-const CACHE = 'dead-stock-v4';
+const CACHE = 'dead-stock-v5';
 const LIB = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
