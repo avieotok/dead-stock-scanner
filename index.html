@@ -121,6 +121,9 @@ details.sq{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 
 .syncdot.on{background:#3ddc84}
 .stats.st4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stats.st4 div{padding:8px 4px}.stats.st4 strong{font-size:22px}.stats.st4 span{font-size:12px}
 .s-ok strong{color:var(--green)}
+.stats.st4 button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+.stats.st4 button:active{transform:scale(.97)}.stats.st4 button span{display:block}
+.s-pal strong{color:#7a4b12}
 .delb{height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-size:14px;font-weight:700;color:var(--mute);display:inline-flex;align-items:center;gap:6px;margin-top:10px}
 .lastsale{margin-top:10px;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}.lastsale span{flex:1}
 .pbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
@@ -144,6 +147,7 @@ details.sq{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 
   #printArea .sig{display:flex;gap:30pt;margin-top:24pt}#printArea .sig div{flex:1;border-top:1px solid #000;padding-top:4pt}
   @page{size:A4;margin:14mm}
 }
+.secret{-webkit-text-security:disc}
 .again{margin-top:12px;font-size:14px;color:var(--amber);font-weight:700}
 .idlepic{display:flex;flex-direction:column;align-items:center;padding:26px 10px 8px;text-align:center;color:var(--mute)}
 .idlepic p{margin:12px 0 0;font-size:17px}
@@ -242,10 +246,10 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
       <button class="btn" type="submit">בדוק</button>
     </form>
     <div class="stats st4">
-      <div><strong id="stScan">0</strong><span>סריקות</span></div>
-      <div class="s-red"><strong id="stWait">0</strong><span>ממתינים לאישור</span></div>
-      <div class="s-ok"><strong id="stHit">0</strong><span>טופלו</span><span id="stUnits" style="display:block;font-weight:700;color:var(--green);font-size:13px"></span></div>
-      <div><strong id="stMiss">0</strong><span>לא ברשימה</span></div>
+      <button type="button" data-stat="scans"><strong id="stScan">0</strong><span>סריקות</span></button>
+      <button type="button" data-stat="pallet" class="s-pal"><strong id="stPal">0</strong><span id="stPalL">במשטח</span></button>
+      <button type="button" data-stat="done" class="s-ok"><strong id="stHit">0</strong><span>טופלו</span><span id="stUnits" style="display:block;font-weight:700;color:var(--green);font-size:13px"></span></button>
+      <button type="button" data-stat="miss"><strong id="stMiss">0</strong><span>לא ברשימה</span></button>
     </div>
     <button class="btn sec" id="resetBtn" style="width:100%;margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>איפוס נתונים</button>
   </section>
@@ -335,7 +339,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
     <div class="sec-t">סנכרון בין מחשב למסופון</div>
     <div class="info syncst"><i id="sDot"></i><span id="syncState">לא מוגדר חיבור</span></div>
     <div class="fld"><label for="sRepo">מאגר נתונים</label><input id="sRepo" class="ltr" placeholder="avieotok/dead-stock-data" autocomplete="off" spellcheck="false"></div>
-    <div class="fld"><label for="sTok">טוקן</label><input id="sTok" type="password" class="ltr" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>
+    <div class="fld"><label for="sTok">טוקן</label><input id="sTok" type="text" class="ltr secret" name="dss-sync-key" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore></div>
     <div class="acts"><button class="btn sec" type="button" id="sSave">שמור ובדוק</button><button class="btn sec" type="button" id="sPull">רענן עכשיו</button></div>
     <button class="btn blue" type="button" id="sPush" style="width:100%">שלח רשימה למסופון</button>
     <label class="chk"><input type="checkbox" id="sAuto">שליחה אוטומטית מיד אחרי טעינת קובץ</label>
@@ -352,6 +356,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   </div>
 </div>
 
+<div class="ov" id="listOv"><div class="sheet"><header><h3 id="listT"></h3><button class="x" type="button" data-close aria-label="סגור"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><p id="listP" style="margin:0 0 10px;color:var(--mute)"></p><div class="list" id="listBody"></div></div></div>
 <div class="ov" id="addOv">
   <form class="sheet frm" id="addForm">
     <header><h3>הוספת פריט לרשימה</h3><button type="button" class="x" data-close aria-label="סגור"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
@@ -665,11 +670,34 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-palshow]');if(a){showPallet(+a.dataset.palshow);return}
   const r=e.target.closest('[data-palreopen]');if(r){const no=+r.dataset.palreopen;ask(`לפתוח מחדש את משטח ${no}?`,'הפריטים שתאשר מעכשיו ייכנסו שוב למשטח הזה.','פתח מחדש',()=>{delete pallets.closed[no];pallets.cur=no;store.set('dm_pallets',pallets);renderPallets()})}
 });
+/* ---------- stat boxes open lists ---------- */
+let listKind=null;
+function renderList(){
+  const k=listKind,b=$('listBody');if(!k)return;
+  if(k==='scans'){
+    $('listT').textContent='כל הסריקות';$('listP').textContent=`${log.length} סריקות · החדשות למעלה`;
+    b.innerHTML=log.length?log.slice().reverse().map(l=>`<div class="row ${l.hit?(handled[l.key]?'ok':''):'miss'}"><div class="a">${esc(l.sku)}<span class="tag ${l.hit?(handled[l.key]?'g':'n'):'n'}">${l.hit?(handled[l.key]?'טופל':'נסרק'):'לא ברשימה'}</span></div><div class="b">${esc(l.t)}${l.desc?' · '+esc(l.desc):''}</div><div class="c">${l.hit?esc(l.loc||''):''}</div><button class="del" type="button" data-delscan="${esc(l.id)}">מחק סריקה</button></div>`).join(''):'<div class="empty">אין סריקות</div>';
+  }else if(k==='done'){
+    const E=Object.entries(handled).sort((a,b)=>String(b[1].t).localeCompare(String(a[1].t)));
+    const u=E.reduce((a,[kk])=>a+palletOf(kk),0);
+    $('listT').textContent='פריטים שטופלו';$('listP').textContent=`${E.length} פריטים · ${fmtN(r4(u))} יח׳ הועברו`;
+    b.innerHTML=E.length?E.map(([kk,h])=>{const it=(db&&db.items[kk])||{sku:kk,desc:''};const sd=soldOf(kk);return `<div class="row ok"><div class="a">${esc(it.sku)}<span class="tag" style="background:#7a4b12;color:#fff">משטח ${palOf(h)}</span></div><div class="b">${esc(h.t)}${it.desc?' · '+esc(it.desc):''}</div><div class="c">הועבר<strong>${esc(fmtN(palletOf(kk)))}</strong>${sd?'נמכר '+esc(fmtN(sd)):''}</div></div>`}).join(''):'<div class="empty">עדיין לא טופלו פריטים</div>';
+  }else if(k==='miss'){
+    const m={};log.filter(l=>!l.hit).forEach(l=>{m[l.key]=m[l.key]||{sku:l.sku,n:0,t:''};m[l.key].n++;m[l.key].t=l.t});
+    const E=Object.values(m).reverse();
+    $('listT').textContent='מק״טים שלא ברשימה';$('listP').textContent=`${E.length} מק״טים`;
+    b.innerHTML=E.length?E.map(x=>`<div class="row miss"><div class="a">${esc(x.sku)}<span class="tag n">נסרק ${x.n}×</span></div><div class="b">${esc(x.t)}</div><div class="c"></div>${db?`<button class="rowbtn" type="button" data-add="${esc(x.sku)}">הוסף לרשימה</button>`:''}</div>`).join(''):'<div class="empty">אין סריקות של מק״טים שלא ברשימה</div>';
+  }
+}
+function openList(k){if(k==='pallet'){showPallet(pallets.cur);return}listKind=k;renderList();$('listOv').classList.add('on')}
+document.querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>openList(b.dataset.stat));
+$('listOv').addEventListener('click',e=>{if(e.target===$('listOv')||e.target.closest('#listOv [data-close]')){$('listOv').classList.remove('on');listKind=null;refocus()}});
 function renderStats(){
   try{renderPallets()}catch(e){}
+  try{if($('listOv').classList.contains('on'))renderList()}catch(e){}
   $('stScan').textContent=log.length;
   const hk=new Set(log.filter(l=>l.hit).map(l=>l.key));const hd=[...hk].filter(k=>handled[k]).length;
-  $('stHit').textContent=Object.keys(handled).length;$('stWait').textContent=hk.size-hd;
+  $('stHit').textContent=Object.keys(handled).length;try{$('stPal').textContent=palletItems(pallets.cur).length;$('stPalL').textContent=`במשטח ${pallets.cur}`}catch(e){}
   const u=Object.entries(handled).reduce((a,[k,h])=>a+(+(moves[k]??h.qty)||0),0);$('stUnits').textContent=u?`${fmtN(u)} יח׳`:'';
   $('stMiss').textContent=new Set(log.filter(l=>!l.hit).map(l=>l.key)).size;
   $('fileState').textContent=db?`${db.name} · ${Object.keys(db.items).length.toLocaleString('he-IL')} פריטים`:'לא נטען קובץ';
@@ -694,7 +722,7 @@ function renderLog(){
   {const a=db?Object.values(db.items).filter(i=>i.added).length:0;$('fullTxt').textContent=a?`ייצוא רשימה מעודכנת (+${a} שנוספו)`:'ייצוא רשימה מעודכנת'}
   if(db){const done=new Set(Object.keys(handled));const n=Object.keys(db.items).filter(k=>!done.has(k)).length;$('todoTxt').textContent=`ייצוא מה שלא טופל (${n.toLocaleString('he-IL')})`}else $('todoTxt').textContent='ייצוא מה שלא טופל';
   const arr=log.filter(l=>lF==='all'||(lF==='hit'?l.hit:!l.hit)).slice().reverse();
-  box.innerHTML=arr.length?arr.slice(0,300).map(l=>`<div class="row ${l.hit?(handled[l.key]?'ok':'hit'):'miss'}"><div class="a">${esc(l.sku)}<span class="tag ${l.hit?(handled[l.key]?'g':'r'):'n'}">${l.hit?(handled[l.key]?'טופל':'ממתין להעברה'):'לא ברשימה'}</span>${l.added?'<span class="tag b">נוסף</span>':''}</div><div class="b">${esc(l.t)}${l.desc?' · '+esc(l.desc):''}</div><div class="c">${l.hit&&handled[l.key]?'הועבר: ':''}<strong>${l.hit&&handled[l.key]?esc(fmtN(moves[l.key])):''}</strong>${l.hit?esc(l.loc||'—'):''}</div>${!l.hit&&db?`<button class="rowbtn" data-add="${esc(l.sku)}">הוסף לרשימה</button>`:''}<button class="del" type="button" data-delscan="${esc(l.id)}">מחק סריקה</button></div>`).join(''):'<div class="empty">עדיין לא בוצעו סריקות</div>';
+  box.innerHTML=arr.length?arr.slice(0,300).map(l=>`<div class="row ${l.hit?(handled[l.key]?'ok':'hit'):'miss'}"><div class="a">${esc(l.sku)}<span class="tag ${l.hit?(handled[l.key]?'g':'n'):'n'}">${l.hit?(handled[l.key]?'טופל':'נסרק'):'לא ברשימה'}</span>${l.added?'<span class="tag b">נוסף</span>':''}</div><div class="b">${esc(l.t)}${l.desc?' · '+esc(l.desc):''}</div><div class="c">${l.hit&&handled[l.key]?'הועבר: ':''}<strong>${l.hit&&handled[l.key]?esc(fmtN(moves[l.key])):''}</strong>${l.hit?esc(l.loc||'—'):''}</div>${!l.hit&&db?`<button class="rowbtn" data-add="${esc(l.sku)}">הוסף לרשימה</button>`:''}<button class="del" type="button" data-delscan="${esc(l.id)}">מחק סריקה</button></div>`).join(''):'<div class="empty">עדיין לא בוצעו סריקות</div>';
 }
 const renderAll=()=>{renderResult();renderStats();renderQuery();renderLog();renderSale();renderDevInfo()};
 
@@ -737,7 +765,7 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='Enter'){clearTimeout(bt);if(buf){const v=buf;buf='';handleScan(v)}return}
   if(ev.key.length===1){buf+=ev.key;clearTimeout(bt);bt=setTimeout(()=>{const v=buf.trim();buf='';if(v.length>=3)handleScan(v)},250)}
 });
-const busy=()=>['devOv','dlgOv','addOv','palOv','shareOv'].some(id=>$(id).classList.contains('on'));
+const busy=()=>['devOv','dlgOv','addOv','palOv','shareOv','listOv'].some(id=>$(id).classList.contains('on'));
 function refocus(){setTimeout(()=>{const a=document.activeElement;if(busy())return;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a!==trap)return;if(cur==='scan'||cur==='sale')try{trap.focus({preventScroll:true})}catch(e){}},120)}
 trap.addEventListener('blur',refocus);
 document.addEventListener('click',refocus);
@@ -755,7 +783,7 @@ chips('qChips',f=>{qF=f;renderQuery()});chips('lChips',f=>{lF=f;renderLog()});
 $('exportBtn').onclick=async()=>{
   if(!log.length){toast('אין סריקות לייצוא');return}
   if(!(await ensureXLSX()))return;
-  const scans=log.map(l=>({'זמן':l.t,'מק"ט':l.sku,'תיאור':l.desc,'כמות':l.qty,'מיקום':l.loc,'כמות שהועברה':l.hit&&handled[l.key]?(moves[l.key]??''):'','סטטוס':l.hit?(handled[l.key]?'טופל':'ממתין להעברה'):'לא ברשימה'}));
+  const scans=log.map(l=>({'זמן':l.t,'מק"ט':l.sku,'תיאור':l.desc,'כמות':l.qty,'מיקום':l.loc,'כמות שהועברה':l.hit&&handled[l.key]?(moves[l.key]??''):'','סטטוס':l.hit?(handled[l.key]?'טופל':'נסרק'):'לא ברשימה'}));
   const seen={},cnt={},lastT={};log.filter(l=>l.hit).forEach(l=>{cnt[l.key]=(cnt[l.key]||0)+1;lastT[l.key]=l.t;seen[l.key]=l});
   const moveRows=[];Object.entries(seen).forEach(([k,l])=>{const it=db&&db.items[k]||l;[{row:it.row,qty:it.qty,loc:it.loc},...(it.extra||[])].forEach((x,i)=>moveRows.push({'מק"ט':it.sku,'תיאור':it.desc,'כמות (עמודה F)':x.qty,'כמות שהועברה':i===0&&handled[k]?(moves[k]??''):'','מיקום':x.loc,'שורה בגיליון':x.row||'','מס׳ סריקות':cnt[k],'סריקה אחרונה':lastT[k],'סטטוס טיפול':handled[k]?'טופל':'ממתין','משטח':handled[k]?palOf(handled[k]):'','הועבר בתאריך':handled[k]?handled[k].t:'','נמכר':i===0&&handled[k]?soldOf(k):'','נשאר במשטח':i===0&&handled[k]?availOf(k):'','הערה':it.added?'נוסף ידנית':''}))});
   const done=new Set(Object.keys(handled));
@@ -993,7 +1021,7 @@ function setSync(msg,state){
   $('hdrDot').className='syncdot'+(sync.token&&sync.ok?' on':'');
   $('sPush').disabled=!(sync.token&&db);
 }
-function fillSync(){$('sRepo').value=sync.repo||'';$('sTok').value=sync.token||'';$('sAuto').checked=!!sync.auto;renderSyncQr();setSync()}
+function fillSync(){$('sRepo').value=sync.repo||'';$('sTok').value='';$('sTok').placeholder=sync.token?`טוקן שמור ✓ (…${sync.token.slice(-4)}) — הדבק כאן רק כדי להחליף`:'github_pat_…';$('sAuto').checked=!!sync.auto;renderSyncQr();setSync()}
 function renderSyncQr(){
   const box=$('sQr');
   if(!sync.token||!sync.repo||typeof qrcode==='undefined'){box.innerHTML='<div class="more">שמור קודם מאגר וטוקן</div>';return}
@@ -1007,7 +1035,7 @@ async function testConn(){
     const j=await r.json();
     setSync(j.private?'מחובר ✓ · מאגר פרטי '+sync.repo:'מחובר ✓ · שים לב: המאגר ציבורי, נתוני המלאי יהיו גלויים לכולם',true);
     toast('החיבור תקין');pullList(false);
-  }catch(e){setSync('החיבור נכשל: '+e.message,false);toast('החיבור נכשל')}
+  }catch(e){setSync(`החיבור נכשל: ${e.message} (טוקן …${(sync.token||'').slice(-4)})`,false);toast('החיבור נכשל')}
 }
 async function pushList(){
   if(!db){toast('אין רשימה טעונה');return}
@@ -1103,6 +1131,7 @@ $('sCode').addEventListener('paste',()=>setTimeout(()=>applyCode($('sCode').valu
 $('sSave').onclick=()=>{const repo=$('sRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');const tok=$('sTok').value.trim();
   if(!repo){toast('חובה למלא מאגר');return}
   if(!tok&&!sync.token){toast('חובה למלא טוקן');return}
+  if(tok&&!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tok)){toast('זה לא נראה כמו טוקן של GitHub — הוא מתחיל ב־github_pat_');return}
   sync.repo=repo;if(tok)sync.token=tok;sync.sha='';store.set('dm_sync',sync);fillSync();testConn()};
 $('sCopy').onclick=async()=>{if(!sync.token||!sync.repo){toast('אין חיבור שמור במכשיר הזה');return}const code=`DSS1|${sync.repo}|${sync.token}`;
   try{await navigator.clipboard.writeText(code);toast('קוד החיבור הועתק — שמור אותו במקום בטוח')}catch(e){$('sCode').value=code;$('sCode').select();toast('הקוד מוצג בשדה "קוד חיבור" — העתק אותו ידנית')}};
