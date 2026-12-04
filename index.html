@@ -747,40 +747,77 @@ $('palXls').onclick=async()=>{const no=palShown;$('palOv').classList.remove('on'
 };
 /* ---------- A4 print: one page, big, QR at the top ---------- */
 const palId=no=>String(pallets.closed[no]||'open').replace(/\D/g,'').slice(-11)||'0';
-function palQR(no,L){
-  // קוד קצר = ריבועים גדולים = נסרק מרחוק (משטח באחסון גבוה). התכולה מוצגת מהנתונים שבאפליקציה.
-  try{const q=qrcode(0,'Q');q.addData(`DSP|2|${palL(no)}|${palId(no)}`);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}
+const appBase=()=>location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://avieotok.github.io/dead-stock-scanner/';
+const appRepo=()=>{const h=location.hostname;if(/\.github\.io$/.test(h)){const r=location.pathname.split('/')[1];if(r)return h.split('.')[0]+'/'+r}return 'avieotok/dead-stock-scanner'};
+function palQR(url){
+  try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:3,scalable:true})}catch(e){return ''}
 }
-function a4Html(no,L,fs,cols,cmp){
+/* מסמך תכולה לכל משטח: עמוד שמתפרסם באתר בכתובת סודית, וה־QR מוביל אליו */
+function docHtml(no,L){
+  const rows=L.map((x,i)=>`<tr><td>${i+1}</td><td class="s">${esc(x.sku)}</td><td>${esc(x.desc)}</td><td class="q">${esc(fmtN(x.qty))}</td></tr>`).join('');
+  return `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>משטח ${palL(no)} · רשימת תכולה</title>
+<style>body{margin:0;background:#e9ebee;font:16px/1.45 Arial,sans-serif;color:#111}.pg{max-width:820px;margin:0 auto;background:#fff;min-height:100vh;padding:22px 18px 40px;box-sizing:border-box}
+h1{margin:0;font-size:22px}.big{font-size:96px;font-weight:800;line-height:1;margin:4px 0}.meta{color:#444;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid #999;padding:7px 8px;text-align:right;vertical-align:top}th{background:#eee}
+td.s{font-weight:700;white-space:nowrap;direction:ltr;text-align:right}td.q,th.q{text-align:center;font-weight:800;font-size:17px;white-space:nowrap}
+tfoot td{font-weight:800;background:#f5f5f5}.b{margin-top:16px;display:flex;gap:8px}.b button{font:inherit;padding:12px 16px;border-radius:10px;border:1px solid #999;background:#fff}
+@media print{body{background:#fff}.pg{padding:0}.b{display:none}}</style></head><body><div class="pg">
+<h1>רשימת תכולה · משטח</h1><div class="big">${palL(no)}</div>
+<div class="meta">${L.length} פריטים · ${fmtN(palUnits(L))} יח׳ · ${pallets.closed[no]?'נסגר '+esc(pallets.closed[no]):'משטח פתוח'} · עודכן ${esc(now())}</div>
+<table><thead><tr><th>#</th><th>מק״ט</th><th>תיאור</th><th class="q">כמות</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><td></td><td colspan="2">סה״כ ${L.length} פריטים</td><td class="q">${fmtN(palUnits(L))}</td></tr></tfoot></table>
+<div class="b"><button onclick="print()">הדפס / שמור כ־PDF</button></div></div></body></html>`;
+}
+async function publishDoc(no,L){
+  if(!sync.token)return{err:'אין חיבור סנכרון במכשיר הזה'};
+  pallets.docs=pallets.docs||{};
+  const name=pallets.docs[no]&&pallets.docs[no].startsWith(palL(no)+'-'+palId(no)+'-')?pallets.docs[no]:`${palL(no)}-${palId(no)}-${Math.random().toString(36).slice(2,8)}${Math.random().toString(36).slice(2,6)}.html`;
+  const path='p/'+name,repo=appRepo();
+  const api=(opt={})=>fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{cache:'no-store',...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+sync.token,...(opt.headers||{})}});
+  try{
+    let sha;const g=await api();if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw g;
+    const body={message:'מסמך משטח '+palL(no),content:b64e(docHtml(no,L))};if(sha)body.sha=sha;
+    const r=await api({method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
+    if(!r.ok)throw r;
+    if(pallets.docs[no]!==name){pallets.docs[no]=name;store.set('dm_pallets',pallets)}
+    return{url:appBase()+path};
+  }catch(e){const st=e&&e.status;return{err:st===403||st===404?'לטוקן אין הרשאה לפרסם באתר (צריך להוסיף לו את המאגר dead-stock-scanner)':st===401?'הטוקן לא תקין':'אין חיבור לאינטרנט'}}
+}
+function a4Html(no,L,fs,cols,cmp,qrUrl){
   const units=fmtN(palUnits(L));
   const per=Math.ceil(L.length/cols);
   const tbl=c=>{const part=L.slice(c*per,(c+1)*per);return `<table><thead><tr><th class="ix">#</th><th>מק״ט</th><th>תיאור</th><th class="q">כמות</th></tr></thead><tbody>${part.map((x,i)=>`<tr><td class="ix">${c*per+i+1}</td><td class="sk">${esc(x.sku)}</td><td class="ds"><div>${esc(x.desc)}</div></td><td class="q">${esc(fmtN(x.qty))}</td></tr>`).join('')}</tbody></table>`};
-  return `<div class="a4${cmp?' cmp':''}${cols===3?' nodesc':''}" style="--fs:${fs}pt"><div class="a4h"><div class="a4t"><div class="a4lbl">משטח</div><div class="a4big">${palL(no)}</div><div class="a4meta">${L.length} פריטים · ${units} יח׳<br>${pallets.closed[no]?'נסגר '+esc(pallets.closed[no]):'משטח פתוח · '+esc(now())}${db?'<br>'+esc(db.name):''}</div></div><div class="a4qr">${palQR(no,L)}<small>סרוק להצגת התכולה</small></div></div>
+  return `<div class="a4${cmp?' cmp':''}${cols===3?' nodesc':''}" style="--fs:${fs}pt"><div class="a4h"><div class="a4t"><div class="a4lbl">משטח</div><div class="a4big">${palL(no)}</div><div class="a4meta">${L.length} פריטים · ${units} יח׳<br>${pallets.closed[no]?'נסגר '+esc(pallets.closed[no]):'משטח פתוח · '+esc(now())}${db?'<br>'+esc(db.name):''}</div></div><div class="a4qr">${palQR(qrUrl)}<small>סרוק לרשימת התכולה</small></div></div>
   <div class="a4b cols${cols}">${Array.from({length:cols},(_,c)=>tbl(c)).join('')}</div>
   <div class="a4f"><div>שם האורז</div><div>חתימה</div><div>תאריך</div></div></div>`;
 }
 let prevNo=null;
-function printPallet(no){
+async function printPallet(no){
   const L=palletItems(no);prevNo=no;
   if(!L.length){toast('המשטח ריק');return}
   $('palOv').classList.remove('on');
   $('prevOv').classList.add('on');   // חייב להיות גלוי כדי למדוד
-  const box=$('prevPage');box.style.transform='none';
+  const box=$('prevPage');box.style.transform='none';box.innerHTML='';
+  $('prevInfo').textContent='מפרסם את מסמך התכולה…';$('prevPrint').disabled=true;
+  const pub=await publishDoc(no,L);
+  const qrUrl=pub.url||`${appBase()}#p-${palL(no)}-${palId(no)}`;
+  $('prevPrint').disabled=false;
   // התאמה לדף אחד: מקטינים גופן עד שהכול נכנס; אם לא — שני טורים
   // שלבים: טור אחד גדול → שני טורים → כותרת קטנה יותר → שלושה טורים בלי תיאור. אף פריט לא נחתך.
   const tiers=[[1,0,20,9],[2,0,13,7],[2,1,11,6.5],[3,1,9,6]];let fit=null;
   outer: for(const [cols,cmp,hi,lo] of tiers){
     for(let fs=hi;fs>=lo;fs-=0.5){
-      box.innerHTML=a4Html(no,L,fs,cols,cmp);
+      box.innerHTML=a4Html(no,L,fs,cols,cmp,qrUrl);
       const b=box.querySelector('.a4b');
       if(b.scrollHeight<=b.clientHeight+1){fit={fs,cols,cmp};break outer}
     }
   }
   let over=false;
   if(!fit){fit={fs:6,cols:3,cmp:1};over=true}
-  box.innerHTML=a4Html(no,L,fit.fs,fit.cols,fit.cmp)+(over?'':'');
-  $('printArea').innerHTML=a4Html(no,L,fit.fs,fit.cols,fit.cmp);if(over){$('printArea').querySelector('.a4').classList.add('over');box.querySelector('.a4').classList.add('over')}
-  $('prevInfo').textContent=over?`משטח ${palL(no)} · ${L.length} פריטים — יותר מדי לדף אחד, ההדפסה תמשיך לדף שני`:`משטח ${palL(no)} · ${L.length} פריטים · דף A4 אחד${fit.cols>1?' · '+(fit.cols===2?'שני':'שלושה')+' טורים':''}${fit.cols===3?' (בלי תיאור)':''} · גופן ${fit.fs}`;
+  box.innerHTML=a4Html(no,L,fit.fs,fit.cols,fit.cmp,qrUrl);
+  $('printArea').innerHTML=a4Html(no,L,fit.fs,fit.cols,fit.cmp,qrUrl);if(over){$('printArea').querySelector('.a4').classList.add('over');box.querySelector('.a4').classList.add('over')}
+  const docNote=pub.url?' · ה־QR פותח מסמך תכולה (זמין תוך כדקה)':' · ⚠️ '+pub.err+' — ה־QR יפתח את האפליקציה';
+  $('prevInfo').textContent=(over?`משטח ${palL(no)} · ${L.length} פריטים — יותר מדי לדף אחד, ההדפסה תמשיך לדף שני`:`משטח ${palL(no)} · ${L.length} פריטים · דף A4 אחד${fit.cols>1?' · '+(fit.cols===2?'שני':'שלושה')+' טורים':''}${fit.cols===3?' (בלי תיאור)':''} · גופן ${fit.fs}`)+docNote;
   $('prevOv').classList.add('on');scalePrev();
 }
 function scalePrev(){const w=$('prevWrap').clientWidth,a=$('prevPage').querySelector('.a4');if(!a)return;const sc=Math.min(1,(w-8)/a.offsetWidth);$('prevPage').style.transform=`scale(${sc})`;$('prevPage').style.height=(a.offsetHeight*sc)+'px'}
@@ -790,7 +827,7 @@ $('prevClose').onclick=()=>{$('prevOv').classList.remove('on');refocus()};
 /* scanning the pallet QR shows its contents */
 function showPalletQR(raw){
   const t=String(raw).trim();let lbl,when='',body='',warn='';
-  const m2=t.match(/^DSP\|2\|([A-Z]+)\|(\w*)$/i),m=t.match(/^DSP\|1\|([A-Z]+)\|([^|]*)\|(.*)$/i);
+  const m2=t.match(/^DSP\|2\|([A-Z]+)\|(\w*)$/i)||t.match(/#p-([A-Z]+)-(\w*)\s*$/i)||t.match(/\/p\/([A-Z]+)-(\w+)-\w+\.html\s*$/i),m=t.match(/^DSP\|1\|([A-Z]+)\|([^|]*)\|(.*)$/i);
   if(m2){lbl=m2[1].toUpperCase();const no=palN(lbl);when=pallets.closed[no]?'נסגר '+pallets.closed[no]:'משטח פתוח';if(palId(no)!==m2[2]&&m2[2]!=='0')warn=' · ⚠️ הקוד שייך למשטח קודם (לפני איפוס)'}
   else if(m){lbl=m[1].toUpperCase();when=m[2];body=m[3]}
   else{toast('קוד משטח לא תקין');return}
@@ -866,7 +903,7 @@ const renderAll=()=>{renderResult();renderStats();renderQuery();renderLog();rend
 /* ---------- scanning ---------- */
 function handleScan(raw,dupOk){
   const sku=String(raw||'').trim(); if(!sku)return;
-  if(/^DSP\|/i.test(sku)){showPalletQR(sku);return}
+  if(/^DSP\||#p-[A-Z]+-\w*\s*$|\/p\/[A-Z]+-\w+-\w+\.html\s*$/i.test(sku)){showPalletQR(sku);return}
   if(cur==='sale'){saleScan(sku);return}
   if(!db){toast('יש לטעון רשימה בפאנל המפתח');beep([[220,.25]]);return}
   const key=norm(sku), it=db.items[key];
@@ -1294,6 +1331,8 @@ setInterval(pollAll,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll();else if(wTimer)pushWork()});
 $('testBeep').onclick=()=>{beep([[1400,.12],[1400,.12],[1800,.2]]);vib([120,60,120])};
 
+const openFromHash=()=>{const h=location.hash;if(/^#p-[A-Z]+-\w*$/i.test(h)){try{history.replaceState(null,'',location.pathname)}catch(e){}if(db)showPalletQR(h);else toast('טען קודם רשימה כדי לראות את תכולת המשטח')}};
+addEventListener('hashchange',openFromHash);setTimeout(openFromHash,300);
 setMode(mode);renderAll();fillSync();if(sync.token)pollAll();refocus();
 }
 </script>
