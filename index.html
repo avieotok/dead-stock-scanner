@@ -144,15 +144,38 @@ details.sq{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 
 .pal .acts{grid-column:1/-1;margin:8px 0 0}.pal .acts .btn{height:44px;font-size:15px}
 .shopt{width:100%;height:60px;margin-top:10px;font-size:18px}
 #printArea{display:none}
+.prevbox{background:var(--card);border-radius:18px;padding:12px;width:calc(100% - 16px);max-width:860px;max-height:96vh;display:flex;flex-direction:column;margin:auto}
+.prevbar{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.prevbar b{font-size:17px}.prevbar span{font-size:13px;color:var(--mute)}
+#prevWrap{overflow:auto;background:#8a8f96;border-radius:10px;padding:4px;flex:1;min-height:0}
+#prevPage{transform-origin:top right;width:210mm}
+.a4{width:210mm;height:297mm;box-sizing:border-box;padding:11mm 11mm 10mm;background:#fff;color:#000;display:flex;flex-direction:column;font-family:Heebo,Arial,sans-serif;direction:rtl;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.a4h{display:flex;align-items:center;gap:6mm;border-bottom:1.5mm solid #000;padding-bottom:4mm;margin-bottom:4mm;flex:none}
+.a4t{flex:1;display:flex;flex-direction:column;justify-content:center}
+.a4lbl{font-size:26pt;font-weight:800;line-height:1}
+.a4big{font-size:230pt;font-weight:800;line-height:.78;letter-spacing:-4pt;margin:1mm 0}
+.a4meta{font-size:14pt;line-height:1.35;margin-top:2mm;font-weight:700}
+.a4qr{flex:none;width:84mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm}
+.a4qr svg{width:84mm;height:84mm;display:block}.a4qr small{font-size:12pt;font-weight:800}
+.a4b{flex:1;min-height:0;overflow:hidden;display:grid;gap:5mm;align-content:start}
+.a4b.cols1{grid-template-columns:1fr}.a4b.cols2{grid-template-columns:1fr 1fr}.a4b.cols3{grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.a4.cmp .a4big{font-size:150pt}.a4.cmp .a4qr{width:60mm}.a4.cmp .a4qr svg{width:60mm;height:60mm}.a4.cmp .a4meta{font-size:12pt}
+.a4.nodesc td.ds,.a4.nodesc th:nth-child(3){display:none}
+.a4.over{height:auto;min-height:297mm}.a4.over .a4b{overflow:visible}
+.a4 table{width:100%;border-collapse:collapse;font-size:var(--fs);line-height:1.18;table-layout:fixed}
+.a4 th,.a4 td{border:.35mm solid #000;padding:.22em .4em;text-align:right;vertical-align:middle}
+.a4 th{background:#e6e6e6;font-weight:800}
+.a4 td.ix,.a4 th.ix{width:2.2em;text-align:center;color:#333}
+.a4 td.sk,.a4 th:nth-child(2){width:7.2em}.a4 td.sk{font-weight:800;white-space:nowrap;direction:ltr;text-align:right;overflow:hidden}
+.a4 td.ds div{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.a4b.cols2 td.ds div{-webkit-line-clamp:1}
+.a4 td.q,.a4 th.q{width:4.2em;text-align:center;font-weight:800;font-size:1.15em;white-space:nowrap}
+.a4f{flex:none;display:flex;gap:10mm;margin-top:5mm}.a4f div{flex:1;border-top:.4mm solid #000;padding-top:1.5mm;font-size:11pt}
 @media print{
   body{background:#fff!important;color:#000!important;display:block}
   body>*:not(#printArea){display:none!important}
-  #printArea{display:block!important;font:12pt/1.4 Heebo,Arial,sans-serif;color:#000;padding:0}
-  #printArea h1{font-size:20pt;margin:0 0 4pt}#printArea .meta{margin:0 0 10pt;font-size:11pt}
-  #printArea table{width:100%;border-collapse:collapse}#printArea th,#printArea td{border:1px solid #000;padding:4pt 6pt;text-align:right;font-size:11pt}
-  #printArea th{background:#eee}#printArea td.n{text-align:left;white-space:nowrap}#printArea tfoot td{font-weight:700}
-  #printArea .sig{display:flex;gap:30pt;margin-top:24pt}#printArea .sig div{flex:1;border-top:1px solid #000;padding-top:4pt}
-  @page{size:A4;margin:14mm}
+  #printArea{display:block!important;color:#000;padding:0;margin:0}
+  #printArea .a4{box-shadow:none;page-break-after:avoid;break-after:avoid}
+  @page{size:A4;margin:0}
 }
 .secret{-webkit-text-security:disc}
 .again{margin-top:12px;font-size:14px;color:var(--amber);font-weight:700}
@@ -226,6 +249,58 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
 .dlg .acts{margin:0}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;transition:.2s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.ract{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.ract .confirm{margin:0;height:auto;min-height:60px;font-size:17px;line-height:1.2;padding:6px 10px}
+.ract .skip{margin:0;width:auto;height:auto;min-height:60px;flex-direction:column;gap:0;line-height:1.2}.ract .skip small{font-size:12px;font-weight:500;color:var(--mute)}
+.top .sp+.ib{margin-inline-end:0}
+:fullscreen #fsBtn,.standalone #fsBtn{display:none}
+/* ===== מסך מסופון: הכול במסך אחד בלי גלילה ===== */
+@media (max-width:520px){
+  body{font-size:15px}
+  .top{padding:5px 10px;gap:8px}.logo,.logo svg{width:34px!important;height:34px!important}.top h1{font-size:16px}.top small{font-size:11.5px}.ib{width:38px;height:38px}
+  main{padding:6px 8px 58px}
+  .seg{margin-bottom:6px;padding:3px}.seg button{height:34px;font-size:13.5px}.seg button svg{width:15px;height:15px}
+  .pbar{padding:5px 8px;margin-bottom:6px;gap:8px;border-radius:12px}.pbar .pn{width:34px;height:34px;font-size:16px;border-radius:9px}.pbar .pi{font-size:12px;line-height:1.25}.pbar .pi b{font-size:14px}.pbar .btn{height:36px;font-size:13.5px;padding:0 10px}
+  .res{border-radius:14px}
+  .res .band{padding:10px 12px}.band b{font-size:20px}.band span{font-size:12.5px}.band svg{width:30px;height:30px}
+  .res .band.split{padding:8px;gap:8px}.band.split .bmsg{gap:6px}.band.split .bmsg b{font-size:17px;line-height:1.1}.band.split .bmsg svg{width:26px;height:26px}
+  .bconf{min-height:60px;font-size:14.5px;gap:2px;padding:6px;border-radius:12px}.bconf svg{width:22px;height:22px}.bundo{min-height:52px;font-size:14px}
+  .res .body{padding:8px 12px 10px;position:relative}
+  .sku{font-size:23px;line-height:1.15;padding-inline-end:0}
+  .desc{font-size:13px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kv{gap:6px}.kv div{padding:5px 10px;border-radius:10px}.kv label{font-size:11.5px}.kv strong{font-size:19px;line-height:1.2}
+  .again{font-size:12.5px;margin-top:4px}
+  .mv{margin-top:6px;padding:6px 8px;border-radius:12px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 8px}
+  .mv label{margin:0;font-size:13px;line-height:1.15;max-width:5.5em}
+  .step{grid-template-columns:42px minmax(0,1fr) 42px;gap:6px}.step button,.step input{height:42px!important;border-radius:10px}.step button{font-size:24px}.step input{font-size:22px}
+  .mvnote{grid-column:1/-1;font-size:11.5px;margin-top:2px}
+  .delb{position:absolute;top:6px;left:10px;margin:0;height:26px;padding:0 8px;font-size:12px;border-radius:8px}
+  .res .body .addb{margin-top:8px;height:46px}
+  .manual{margin-top:6px;gap:6px}.manual input{height:40px;font-size:16px;border-radius:10px}.manual .btn{height:40px;padding:0 14px}
+  .stats{margin-top:6px}.stats.st4{gap:5px}.stats.st4 button{padding:5px 2px;border-radius:10px}.stats.st4 strong{font-size:18px;line-height:1.15}.stats.st4 span{font-size:10.5px}
+  #stUnits{font-size:10.5px!important}
+  .rst{display:none!important}
+  nav button{height:54px;font-size:12px;gap:1px}nav button svg{width:20px;height:20px}
+  .idlepic{padding:8px 10px 4px}.idlepic svg{height:44px}.idlepic p{margin-top:4px;font-size:14px}
+  /* מסלול */
+  .res.route .band{padding:8px 12px}.res.route .body{padding:8px 12px 10px}.prog{margin-top:4px;height:6px}
+  .bigloc{margin-bottom:2px;gap:6px}.bigloc strong{font-size:clamp(30px,11vw,42px)}.bigloc small{font-size:12px}
+  .res.route .sku{font-size:21px}.res.route .desc{margin-bottom:4px}
+  .qline{font-size:13px}.qline strong{font-size:18px}
+  .vchip{margin-top:6px!important;padding:6px 10px!important;font-size:13px}.vchip.wait{display:none}
+  .warnbox{margin-top:6px;padding:8px;font-size:13px}.warnbox .btn{height:40px;margin-top:6px}
+  .res.route .mv{margin-top:6px!important;padding:6px 8px!important}
+  .ract{margin-top:8px;gap:6px}.ract .confirm,.ract .skip{min-height:52px}.ract .confirm{font-size:15px}.ract .confirm svg{width:22px;height:22px}
+  .upnext{margin-top:6px;font-size:12px}
+  h2{font-size:18px;margin:2px 0 8px}
+}
+@media (max-width:520px) and (max-height:700px){
+  .seg button{height:32px}.pbar .pi{font-size:11.5px}
+  .upnext{display:none}.res.route .mvnote{display:none}.ract .confirm,.ract .skip{min-height:46px}
+  .bigloc strong{font-size:clamp(28px,10vw,38px)}.res.route .band b{font-size:17px}
+  .kv strong{font-size:17px}.sku{font-size:21px}
+  .stats.st4 span{font-size:10px}
+}
 @media(prefers-reduced-motion:reduce){.pulse,.flash{animation:none}.toast{transition:none}}
 </style>
 </head>
@@ -234,6 +309,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   <div class="logo"><svg width="42" height="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a313b"/><stop offset="1" stop-color="#12161c"/></linearGradient><linearGradient id="il" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".95"/><stop offset="1" stop-color="#ff3b3b" stop-opacity=".25"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#ig)"/><ellipse cx="32" cy="57" rx="24" ry="2.6" fill="#000" opacity=".35"/><rect x="40" y="38" width="19" height="18" rx="2" fill="#e9b778"/><path d="M40 43h19" stroke="#c98f4d" stroke-width="1.4"/><rect x="43" y="46" width="13" height="7" rx="1" fill="#fff"/><path d="M44.5 47v5M46.3 47v5M47.5 47v5M49.4 47v5M51 47v5M52.2 47v5M54.3 47v5" stroke="#14181f" stroke-width=".9"/><path d="M39.5 27.2 56 46.5H43z" fill="url(#il)"/><path d="M42.6 49.5h13.8" stroke="#ff3b3b" stroke-width="1.2" stroke-linecap="round"/><path d="M11 56c0-11 4-20 12-20s12 9 12 20z" fill="#ff7a1a"/><path d="M14.2 46h17.6M13 51h20" stroke="#fff3c4" stroke-width="2" opacity=".9"/><path d="M23 36v20" stroke="#d65f0c" stroke-width="1.2"/><path d="M29 40.5 35.5 32" stroke="#ff7a1a" stroke-width="5.2" stroke-linecap="round"/><circle cx="36" cy="31.3" r="2.6" fill="#f2c08f"/><path d="M33.2 25.5h6.6a1.6 1.6 0 0 1 1.5 2.1l-.4 1.2a1.6 1.6 0 0 1-1.5 1.1H38l-.9 4.4h-2.6l.6-4.4h-1.9a1.6 1.6 0 0 1-1.6-1.6v-1.2a1.6 1.6 0 0 1 1.6-1.6z" fill="#3b4450" stroke="#0b0e12" stroke-width=".7"/><rect x="39.6" y="26.4" width="1.4" height="2.4" rx=".5" fill="#ff3b3b"/><rect x="20.2" y="29.5" width="5.6" height="5" fill="#e8b382"/><circle cx="23" cy="25" r="6.4" fill="#f2c08f"/><circle cx="25.4" cy="25.2" r=".9" fill="#14181f"/><path d="M24.6 28.2q1.4.8 2.6-.2" stroke="#9a5b34" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M15.8 23.4a7.2 7.2 0 0 1 14.4 0z" fill="#ffc21a"/><rect x="14.4" y="22.4" width="18" height="2.6" rx="1.3" fill="#f0a800"/><path d="M23 16.4v6.6" stroke="#f0a800" stroke-width="1.6"/></svg></div>
   <div><h1>סורק מלאי מת</h1><small><span id="fileState">לא נטען קובץ</span><span class="syncdot" id="hdrDot" title="סנכרון פעיל"></span></small></div>
   <div class="sp"></div>
+  <button class="ib" id="fsBtn" aria-label="מסך מלא" title="מסך מלא"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   <button class="ib" id="devBtn" aria-label="פאנל מפתח"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -258,7 +334,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
       <button type="button" data-stat="done" class="s-ok"><strong id="stHit">0</strong><span>טופלו</span><span id="stUnits" style="display:block;font-weight:700;color:var(--green);font-size:13px"></span></button>
       <button type="button" data-stat="miss"><strong id="stMiss">0</strong><span>לא ברשימה</span></button>
     </div>
-    <button class="btn sec" id="resetBtn" style="width:100%;margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>איפוס נתונים</button>
+    <button class="btn sec rst" id="resetBtn" style="width:100%;margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>איפוס נתונים</button>
   </section>
 
   <section class="view" id="v-query">
@@ -358,6 +434,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
     <div class="sec-t">תחזוקה</div>
     <div class="acts">
       <button class="btn sec" id="wipeFile">מחק רשימה</button>
+      <button class="btn sec" type="button" id="resetBtn2">איפוס נתונים</button>
       <button class="btn sec" id="testBeep">בדיקת צליל</button>
     </div>
   </div>
@@ -380,7 +457,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
 <div class="ov c" id="nextOv"><div class="nx"><div class="hd">✓ הועבר · הפריט הבא</div><div class="bd" id="nextBody"></div></div></div>
 <div class="ov c" id="dlgOv"><div class="dlg"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="acts"><button class="btn sec" id="dlgNo">ביטול</button><button class="btn red" id="dlgYes">אישור</button></div></div></div>
 <div class="ov c" id="palOv"><div class="dlg" style="max-width:460px"><h3 id="palT"></h3><p id="palP"></p><div id="palBody" style="max-height:40vh;overflow:auto;margin-bottom:12px"></div>
-  <button class="btn sec shopt" type="button" id="palPrint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>הדפס רשימת תכולה</button>
+  <button class="btn sec shopt" type="button" id="palPrint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>תצוגה לפני הדפסה</button>
   <button class="btn blue shopt" type="button" id="palXls"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>אקסל של המשטח (שתף / הורד)</button>
   <button class="btn sec shopt" type="button" id="palClose">סגור</button></div></div>
 <div class="ov c" id="shareOv"><div class="dlg"><h3>שליחת הקובץ</h3><p id="shareName" style="direction:ltr;text-align:right;overflow-wrap:anywhere"></p>
@@ -388,6 +465,8 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   <button class="btn sec shopt" type="button" id="shareDl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>הורד למכשיר</button>
   <p id="shareTip" style="font-size:14px;margin:10px 0 0"></p>
   <button class="btn sec shopt" type="button" id="shareX">ביטול</button></div></div>
+<div class="ov c" id="prevOv"><div class="prevbox"><div class="prevbar"><b>תצוגה לפני הדפסה</b><span id="prevInfo"></span></div><div id="prevWrap"><div id="prevPage"></div></div>
+  <div class="acts" style="margin:10px 0 0"><button class="btn blue" type="button" id="prevPrint" style="flex:2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>הדפס</button><button class="btn sec" type="button" id="prevClose" style="flex:1">סגור</button></div></div></div>
 <div id="printArea"></div>
 <div class="toast" id="toast"></div>
 
@@ -462,7 +541,7 @@ function renderResult0(){
   if(L.hit){
     const H=handled[L.key];
     const delBtn=`<button class="delb" type="button" data-delscan="${esc(L.id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>מחק סריקה זו</button>`;
-    r.innerHTML=`<div class="res ${H?'ok':'hit'} flash"><div class="band split"><div class="bmsg">${H?ICON.miss:ICON.hit}<div><b>${H?'טופל · הועבר למלאי מת':'להעביר למלאי מת'}</b><span>${H?'אושר ב־'+esc(H.t)+(H.pallet?' · משטח '+H.pallet:''):(L.added?'פריט שנוסף ידנית':'סמן אחרי שהעברת')}</span></div></div>${H?`<button class="bundo" type="button" id="undoBtn">ביטול סימון</button>`:`<button class="bconf" type="button" id="confirmBtn"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>כן, העברתי לארגז מלאי מת</button>`}</div><div class="body"><div class="sku">${esc(L.sku)}</div>${desc}<div class="kv"><div><label>כמות${L.row?' · שורה '+esc(L.row):''}</label><strong>${esc(fmtN(L.qty))}</strong></div><div><label>מיקום</label><strong>${esc(L.loc||'—')}</strong></div></div>${(L.extra||[]).map(x=>`<div class="again" style="color:var(--mute)">המק״ט מופיע גם בשורה ${esc(x.row)} עם כמות ${esc(fmtN(x.qty))}</div>`).join('')}<div class="mv"><label for="mvIn">כמות להעברה</label><div class="step"><button type="button" id="mvPlus" aria-label="הוסף">+</button><input id="mvIn" type="number" inputmode="decimal" min="0" step="any" value="${esc(moves[L.key]??(typeof L.qty==='number'?L.qty:''))}" enterkeyhint="done"><button type="button" id="mvMinus" aria-label="הפחת">−</button></div><div class="mvnote" id="mvNote"></div></div>${n>1?`<div class="again">נסרק כבר ${n} פעמים</div>`:''}${L.id?delBtn:''}</div></div>`;
+    r.innerHTML=`<div class="res ${H?'ok':'hit'} flash"><div class="band split"><div class="bmsg">${H?ICON.miss:ICON.hit}<div><b>${H?'טופל · הועבר למלאי מת':'להעביר למלאי מת'}</b><span>${H?'אושר ב־'+esc(H.t)+(H.pallet?' · משטח '+palL(H.pallet):''):(L.added?'פריט שנוסף ידנית':'סמן אחרי שהעברת')}</span></div></div>${H?`<button class="bundo" type="button" id="undoBtn">ביטול סימון</button>`:`<button class="bconf" type="button" id="confirmBtn"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>כן, העברתי לארגז מלאי מת</button>`}</div><div class="body"><div class="sku">${esc(L.sku)}</div>${desc}<div class="kv"><div><label>כמות${L.row?' · שורה '+esc(L.row):''}</label><strong>${esc(fmtN(L.qty))}</strong></div><div><label>מיקום</label><strong>${esc(L.loc||'—')}</strong></div></div>${(L.extra||[]).map(x=>`<div class="again" style="color:var(--mute)">המק״ט מופיע גם בשורה ${esc(x.row)} עם כמות ${esc(fmtN(x.qty))}</div>`).join('')}<div class="mv"><label for="mvIn">כמות להעברה</label><div class="step"><button type="button" id="mvPlus" aria-label="הוסף">+</button><input id="mvIn" type="number" inputmode="decimal" min="0" step="any" value="${esc(moves[L.key]??(typeof L.qty==='number'?L.qty:''))}" enterkeyhint="done"><button type="button" id="mvMinus" aria-label="הפחת">−</button></div><div class="mvnote" id="mvNote"></div></div>${n>1?`<div class="again">נסרק כבר ${n} פעמים</div>`:''}${L.id?delBtn:''}</div></div>`;
   }else{
     r.innerHTML=`<div class="res miss flash"><div class="band">${ICON.miss}<div><b>לא ברשימה</b><span>הפריט נשאר במלאי הרגיל</span></div></div><div class="body"><div class="sku">${esc(L.sku)}</div><div class="desc">המק״ט לא נמצא בקובץ שנטען</div>${n>1?`<div class="again">נסרק כבר ${n} פעמים</div>`:''}<button class="btn blue addb" type="button" data-add="${esc(L.sku)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>הוסף לרשימה</button>${L.id?`<button class="delb" type="button" data-delscan="${esc(L.id)}">מחק סריקה זו</button>`:''}</div></div>`;
   }
@@ -513,8 +592,8 @@ function renderRoute(){
   <div class="qline">כמות בעמודה F <strong>${esc(fmtN(it.qty))}</strong>${it.row?'<span>· שורה '+esc(it.row)+'</span>':''}</div>${extra}
   ${rOk===k?'<div class="vchip ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>המק״ט נסרק ותואם</div>':'<div class="vchip wait">סרוק את המק״ט לאימות (לא חובה)</div>'}${msg}
   <div class="mv"><label for="mvIn">כמות להעברה</label><div class="step"><button type="button" id="mvPlus" aria-label="הוסף">+</button><input id="mvIn" type="number" inputmode="decimal" min="0" step="any" value="${esc(moves[k]??(typeof it.qty==='number'?it.qty:''))}" enterkeyhint="done"><button type="button" id="mvMinus" aria-label="הפחת">−</button></div><div class="mvnote" id="mvNote"></div></div>
-  <button class="confirm" type="button" id="confirmBtn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>כן, העברתי לארגז מלאי מת</button>
-  <button class="btn sec skip" type="button" id="skipBtn">דלג — אחזור אליו בסוף</button>
+  <div class="ract"><button class="confirm" type="button" id="confirmBtn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>כן, העברתי לארגז מלאי מת</button>
+  <button class="btn sec skip" type="button" id="skipBtn">דלג<small>אחזור בסוף</small></button></div>
   ${nextIt?`<div class="upnext">אחריו: ${esc(nextIt[1].loc||'ללא מיקום')} · ${esc(nextIt[1].sku)}</div>`:''}</div></div>`;
   wireMove(k,renderRoute,routeDone);
   $('skipBtn').onclick=()=>{skipped=skipped.filter(x=>x!==k);skipped.push(k);store.set('dm_skip',skipped);if(force===k)force=null;rOk=null;rMsg=null;renderRoute()};
@@ -553,7 +632,7 @@ function renderSale(){
     r.innerHTML=`<div class="res sale idle"><div class="band">${ICON.idle}<div><b>סרוק פריט מהמשטח</b><span>${saleMsg?esc(saleMsg):'ניתן למכור רק פריטים שאושרה העברתם למשטח'}</span></div></div>${ls?`<div class="body" style="padding:10px 14px"><div class="lastsale" style="margin:0"><span>מכירה אחרונה: <b>${esc(ls.sku)}</b> · ${esc(fmtN(ls.qty))} יח׳</span><button class="del" style="margin:0" type="button" data-delsale="${esc(ls.id)}">ביטול</button></div></div>`:''}</div>`;
   }else{
     const k=saleKey,it=db.items[k],av=availOf(k);
-    r.innerHTML=`<div class="res sale flash"><div class="band"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div style="flex:1"><b>מכירה מהמשטח</b><span>${saleMsg?esc(saleMsg):'בחר כמות ואשר'}</span></div><div style="flex:none;background:#fff;color:#7a4b12;border-radius:12px;padding:6px 12px;text-align:center;line-height:1.1"><small style="display:block;font-size:12px;font-weight:700">משטח</small><b style="font-size:28px;color:#7a4b12">${palOf(handled[k])}</b></div></div>
+    r.innerHTML=`<div class="res sale flash"><div class="band"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div style="flex:1"><b>מכירה מהמשטח</b><span>${saleMsg?esc(saleMsg):'בחר כמות ואשר'}</span></div><div style="flex:none;background:#fff;color:#7a4b12;border-radius:12px;padding:6px 12px;text-align:center;line-height:1.1"><small style="display:block;font-size:12px;font-weight:700">משטח</small><b style="font-size:28px;color:#7a4b12">${palL(palOf(handled[k]))}</b></div></div>
     <div class="body"><div class="sku">${esc(it.sku)}</div><div class="desc">${esc(it.desc||'')}</div>
     <div class="sale-kv"><div><label>במשטח</label><strong>${esc(fmtN(palletOf(k)))}</strong></div><div><label>נמכר</label><strong>${esc(fmtN(soldOf(k)))}</strong></div><div class="av"><label>זמין</label><strong>${esc(fmtN(av))}</strong></div></div>
     <div class="sv"><label for="slIn">כמות למכירה</label><div class="step"><button type="button" id="slPlus" aria-label="הוסף">+</button><input id="slIn" type="number" inputmode="decimal" min="0" step="any" value="${av>0?Math.min(1,av):0}" enterkeyhint="done"><button type="button" id="slMinus" aria-label="הפחת">−</button></div>
@@ -586,10 +665,10 @@ $('saleExport').onclick=async()=>{
   if(!keys.length&&!sales.length){toast('אין פריטים במשטח');return}
   const order=keys.map(k=>[k,db.items[k]]).sort((a,b)=>(a[1].row||1e9)-(b[1].row||1e9));
   let tp=0,ts=0;
-  const summary=order.map(([k,it])=>{const p=palletOf(k),sd=soldOf(k);tp+=p;ts+=sd;return{'מק"ט':it.sku,'תיאור':it.desc||'','משטח':palOf(handled[k]),'כמות שהועברה למשטח':p,'כמות שנמכרה':sd,'נשאר במשטח':r4(p-sd)}});
+  const summary=order.map(([k,it])=>{const p=palletOf(k),sd=soldOf(k);tp+=p;ts+=sd;return{'מק"ט':it.sku,'תיאור':it.desc||'','משטח':palL(palOf(handled[k])),'כמות שהועברה למשטח':p,'כמות שנמכרה':sd,'נשאר במשטח':r4(p-sd)}});
   summary.push({'מק"ט':'סה״כ','תיאור':`${order.length} פריטים · ${order.filter(([k])=>soldOf(k)>0).length} נמכרו`,'כמות שהועברה למשטח':r4(tp),'כמות שנמכרה':r4(ts),'נשאר במשטח':r4(tp-ts)});
   const soldOnly=order.filter(([k])=>soldOf(k)>0).map(([k,it])=>({'מק"ט':it.sku,'תיאור':it.desc||'','כמות':soldOf(k)}));
-  const detail=sales.map(x=>({'תאריך':x.t,'מק"ט':x.sku,'תיאור':x.desc,'כמות':x.qty,'משטח':x.pallet||palOf(handled[x.key]),'גורם / הזמנה':x.buyer||''}));
+  const detail=sales.map(x=>({'תאריך':x.t,'מק"ט':x.sku,'תיאור':x.desc,'כמות':x.qty,'משטח':palL(x.pallet||palOf(handled[x.key])),'גורם / הזמנה':x.buyer||''}));
   const out=XLSX.utils.book_new();out.Workbook={Views:[{RTL:true}]};
   const add=(data,name,w)=>{const ws=XLSX.utils.json_to_sheet(data.length?data:[{'':'אין נתונים'}]);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(out,ws,name)};
   add(soldOnly,'נמכרו',[16,44,10]);
@@ -621,6 +700,8 @@ $('shareDl').onclick=()=>{const j=shareJob;if(!j)return;$('shareOv').classList.r
 $('shareX').onclick=()=>{$('shareOv').classList.remove('on');refocus()};
 /* ---------- pallets ---------- */
 const palOf=h=>h&&h.pallet?h.pallet:1;
+const palL=n=>{n=Math.max(1,+n||1);let t='';while(n>0){const m=(n-1)%26;t=String.fromCharCode(65+m)+t;n=Math.floor((n-1)/26)}return t};   // 1→A … 26→Z, 27→AA
+const palN=t=>{t=String(t||'').toUpperCase();let n=0;for(const c of t){if(c<'A'||c>'Z')return 0;n=n*26+(c.charCodeAt(0)-64)}return n};
 function palletItems(no,all){
   return Object.entries(handled).filter(([k,h])=>palOf(h)===no).map(([k,h])=>{const it=(db&&db.items[k])||{sku:k,desc:'',loc:''};const moved=palletOf(k),sold=soldOf(k);return{k,sku:it.sku,desc:it.desc||'',loc:it.loc||'',moved,sold,qty:r4(moved-sold),t:h.t}})
     .filter(x=>all||x.qty>0).sort((a,b)=>String(a.t).localeCompare(String(b.t)));
@@ -629,24 +710,24 @@ const palSoldNote=no=>{const A=palletItems(no,true),full=A.filter(x=>x.qty<=0).l
 const palUnits=L=>r4(L.reduce((a,x)=>a+numv(x.qty),0));
 function renderPallets(){
   const L=palletItems(pallets.cur);
-  $('pbar').innerHTML=`<div class="pn">${pallets.cur}</div><div class="pi"><b>משטח פתוח מס׳ ${pallets.cur}</b>${L.length} פריטים · ${fmtN(palUnits(L))} יח׳</div><button class="btn" type="button" id="palEnd" ${L.length?'':'disabled'}>סיום משטח</button>`;
+  $('pbar').innerHTML=`<div class="pn">${palL(pallets.cur)}</div><div class="pi"><b>משטח פתוח ${palL(pallets.cur)}</b>${L.length} פריטים · ${fmtN(palUnits(L))} יח׳</div><button class="btn" type="button" id="palEnd" ${L.length?'':'disabled'}>סיום משטח</button>`;
   $('palEnd').onclick=closePallet;
   const nos=[...new Set([pallets.cur,...Object.keys(pallets.closed).map(Number),...Object.values(handled).map(palOf)])].sort((a,b)=>b-a);
   const lastClosed=Math.max(0,...Object.keys(pallets.closed).map(Number));
   $('palList').innerHTML=nos.map(no=>{const I=palletItems(no),open=no===pallets.cur;if(!open&&!I.length&&!pallets.closed[no])return'';
-    return `<div class="pal ${open?'open':''}"><div class="pn">${no}</div><b>משטח ${no} ${open?'· פתוח':'· נסגר'}</b><small>${I.length} פריטים · ${fmtN(palUnits(I))} יח׳${pallets.closed[no]?' · '+esc(pallets.closed[no]):''}</small>
+    return `<div class="pal ${open?'open':''}"><div class="pn">${palL(no)}</div><b>משטח ${palL(no)} ${open?'· פתוח':'· נסגר'}</b><small>${I.length} פריטים · ${fmtN(palUnits(I))} יח׳${pallets.closed[no]?' · '+esc(pallets.closed[no]):''}</small>
     <div class="acts"><button class="btn sec" type="button" data-palshow="${no}">רשימת תכולה</button>${!open&&no===lastClosed&&!palletItems(pallets.cur).length?`<button class="btn sec" type="button" data-palreopen="${no}">פתח מחדש</button>`:''}</div></div>`}).join('')||'<div class="empty">עדיין אין משטחים</div>';
 }
 function closePallet(){
   const no=pallets.cur,L=palletItems(no);if(!L.length){toast('המשטח ריק');return}
-  ask(`סיום משטח מס׳ ${no}`,`${L.length} פריטים · ${fmtN(palUnits(L))} יח׳. אחרי הסיום ייפתח משטח מס׳ ${no+1}, וכל פריט שתאשר מעכשיו ייכנס אליו.`,'סיים משטח',()=>{
+  ask(`סיום משטח ${palL(no)}`,`${L.length} פריטים · ${fmtN(palUnits(L))} יח׳. אחרי הסיום ייפתח משטח ${palL(no+1)}, וכל פריט שתאשר מעכשיו ייכנס אליו.`,'סיים משטח',()=>{
     pallets.closed[no]=now();pallets.cur=no+1;store.set('dm_pallets',pallets);renderPallets();showPallet(no);beep([[900,.12],[1200,.12],[1500,.2]]);
   });
 }
 let palShown=null;
 function showPallet(no){
   palShown=no;const L=palletItems(no);
-  $('palT').textContent=`רשימת תכולה · משטח מס׳ ${no}`;
+  $('palT').textContent=`רשימת תכולה · משטח ${palL(no)}`;
   $('palP').textContent=`נשארו במשטח: ${L.length} פריטים · ${fmtN(palUnits(L))} יח׳${palSoldNote(no)}${pallets.closed[no]?' · נסגר '+pallets.closed[no]:' · עדיין פתוח'}`;
   $('palBody').innerHTML=L.length?`<table style="width:100%;border-collapse:collapse;font-size:14px">${L.map((x,i)=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:6px 4px;color:var(--mute)">${i+1}</td><td style="padding:6px 4px;direction:ltr;text-align:right;font-weight:700">${esc(x.sku)}</td><td style="padding:6px 4px">${esc(x.desc.slice(0,34))}</td><td style="padding:6px 4px;text-align:left;font-weight:800">${esc(fmtN(x.qty))}</td></tr>`).join('')}</table>`:'<div class="empty">המשטח ריק</div>';
   $('palOv').classList.add('on');
@@ -656,31 +737,80 @@ $('palPrint').onclick=()=>printPallet(palShown);
 $('palXls').onclick=async()=>{const no=palShown;$('palOv').classList.remove('on');if(!(await ensureXLSX()))return;
   const L=palletItems(no),out=XLSX.utils.book_new();out.Workbook={Views:[{RTL:true}]};
   const A=palletItems(no,true);
-  const aoa=[[`רשימת תכולה · משטח מס׳ ${no}`],[pallets.closed[no]?`נסגר: ${pallets.closed[no]}`:'משטח פתוח'],[`נשארו במשטח: ${L.length} פריטים · ${fmtN(palUnits(L))} יח׳${palSoldNote(no)}`],[],['#','מק"ט','תיאור','מיקום מקור','כמות במשטח','הועבר','נמכר','הועבר בתאריך'],...L.map((x,i)=>[i+1,x.sku,x.desc,x.loc,x.qty,x.moved,x.sold||0,x.t]),[],['','סה״כ במשטח','','',palUnits(L),'','','']];
+  const aoa=[[`רשימת תכולה · משטח ${palL(no)}`],[pallets.closed[no]?`נסגר: ${pallets.closed[no]}`:'משטח פתוח'],[`נשארו במשטח: ${L.length} פריטים · ${fmtN(palUnits(L))} יח׳${palSoldNote(no)}`],[],['#','מק"ט','תיאור','מיקום מקור','כמות במשטח','הועבר','נמכר','הועבר בתאריך'],...L.map((x,i)=>[i+1,x.sku,x.desc,x.loc,x.qty,x.moved,x.sold||0,x.t]),[],['','סה״כ במשטח','','',palUnits(L),'','','']];
   const soldRows=A.filter(x=>x.sold>0).map(x=>({'מק"ט':x.sku,'תיאור':x.desc,'הועבר למשטח':x.moved,'נמכר':x.sold,'נשאר במשטח':x.qty>0?x.qty:0}));
   const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:5},{wch:16},{wch:44},{wch:14},{wch:12},{wch:9},{wch:9},{wch:20}];
-  XLSX.utils.book_append_sheet(out,ws,`משטח ${no}`);
+  XLSX.utils.book_append_sheet(out,ws,`משטח ${palL(no)}`);
   if(soldRows.length){const w2=XLSX.utils.json_to_sheet(soldRows);w2['!cols']=[{wch:16},{wch:44},{wch:13},{wch:9},{wch:13}];XLSX.utils.book_append_sheet(out,w2,'נמכרו מהמשטח')}
   const d=new Date(),p=n=>String(n).padStart(2,'0');
-  await saveBook(out,`משטח_${no}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.xlsx`,`יוצא משטח ${no}`);
+  await saveBook(out,`משטח_${palL(no)}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.xlsx`,`יוצא משטח ${palL(no)}`);
 };
+/* ---------- A4 print: one page, big, QR at the top ---------- */
+const palId=no=>String(pallets.closed[no]||'open').replace(/\D/g,'').slice(-11)||'0';
+function palQR(no,L){
+  // קוד קצר = ריבועים גדולים = נסרק מרחוק (משטח באחסון גבוה). התכולה מוצגת מהנתונים שבאפליקציה.
+  try{const q=qrcode(0,'Q');q.addData(`DSP|2|${palL(no)}|${palId(no)}`);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}
+}
+function a4Html(no,L,fs,cols,cmp){
+  const units=fmtN(palUnits(L));
+  const per=Math.ceil(L.length/cols);
+  const tbl=c=>{const part=L.slice(c*per,(c+1)*per);return `<table><thead><tr><th class="ix">#</th><th>מק״ט</th><th>תיאור</th><th class="q">כמות</th></tr></thead><tbody>${part.map((x,i)=>`<tr><td class="ix">${c*per+i+1}</td><td class="sk">${esc(x.sku)}</td><td class="ds"><div>${esc(x.desc)}</div></td><td class="q">${esc(fmtN(x.qty))}</td></tr>`).join('')}</tbody></table>`};
+  return `<div class="a4${cmp?' cmp':''}${cols===3?' nodesc':''}" style="--fs:${fs}pt"><div class="a4h"><div class="a4t"><div class="a4lbl">משטח</div><div class="a4big">${palL(no)}</div><div class="a4meta">${L.length} פריטים · ${units} יח׳<br>${pallets.closed[no]?'נסגר '+esc(pallets.closed[no]):'משטח פתוח · '+esc(now())}${db?'<br>'+esc(db.name):''}</div></div><div class="a4qr">${palQR(no,L)}<small>סרוק להצגת התכולה</small></div></div>
+  <div class="a4b cols${cols}">${Array.from({length:cols},(_,c)=>tbl(c)).join('')}</div>
+  <div class="a4f"><div>שם האורז</div><div>חתימה</div><div>תאריך</div></div></div>`;
+}
+let prevNo=null;
 function printPallet(no){
-  const L=palletItems(no);
-  $('printArea').innerHTML=`<h1>רשימת תכולה · משטח מס׳ ${no}</h1><div class="meta">${pallets.closed[no]?'נסגר: '+esc(pallets.closed[no]):'משטח פתוח · הודפס '+esc(now())} · נשארו במשטח ${L.length} פריטים · ${esc(fmtN(palUnits(L)))} יח׳${esc(palSoldNote(no))}${db?' · קובץ: '+esc(db.name):''}</div>
-  <table><thead><tr><th>#</th><th>מק״ט</th><th>תיאור</th><th>מיקום מקור</th><th>כמות</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td class="n">${esc(x.sku)}</td><td>${esc(x.desc)}</td><td class="n">${esc(x.loc)}</td><td class="n">${esc(fmtN(x.qty))}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><td></td><td colspan="3">סה״כ ${L.length} פריטים</td><td class="n">${esc(fmtN(palUnits(L)))}</td></tr></tfoot></table>
-  <div class="sig"><div>שם האורז</div><div>חתימה</div><div>תאריך</div></div>`;
+  const L=palletItems(no);prevNo=no;
+  if(!L.length){toast('המשטח ריק');return}
   $('palOv').classList.remove('on');
-  setTimeout(()=>{try{window.print()}catch(e){toast('ההדפסה לא זמינה במכשיר הזה — השתמש באקסל')}},150);
+  $('prevOv').classList.add('on');   // חייב להיות גלוי כדי למדוד
+  const box=$('prevPage');box.style.transform='none';
+  // התאמה לדף אחד: מקטינים גופן עד שהכול נכנס; אם לא — שני טורים
+  // שלבים: טור אחד גדול → שני טורים → כותרת קטנה יותר → שלושה טורים בלי תיאור. אף פריט לא נחתך.
+  const tiers=[[1,0,20,9],[2,0,13,7],[2,1,11,6.5],[3,1,9,6]];let fit=null;
+  outer: for(const [cols,cmp,hi,lo] of tiers){
+    for(let fs=hi;fs>=lo;fs-=0.5){
+      box.innerHTML=a4Html(no,L,fs,cols,cmp);
+      const b=box.querySelector('.a4b');
+      if(b.scrollHeight<=b.clientHeight+1){fit={fs,cols,cmp};break outer}
+    }
+  }
+  let over=false;
+  if(!fit){fit={fs:6,cols:3,cmp:1};over=true}
+  box.innerHTML=a4Html(no,L,fit.fs,fit.cols,fit.cmp)+(over?'':'');
+  $('printArea').innerHTML=a4Html(no,L,fit.fs,fit.cols,fit.cmp);if(over){$('printArea').querySelector('.a4').classList.add('over');box.querySelector('.a4').classList.add('over')}
+  $('prevInfo').textContent=over?`משטח ${palL(no)} · ${L.length} פריטים — יותר מדי לדף אחד, ההדפסה תמשיך לדף שני`:`משטח ${palL(no)} · ${L.length} פריטים · דף A4 אחד${fit.cols>1?' · '+(fit.cols===2?'שני':'שלושה')+' טורים':''}${fit.cols===3?' (בלי תיאור)':''} · גופן ${fit.fs}`;
+  $('prevOv').classList.add('on');scalePrev();
+}
+function scalePrev(){const w=$('prevWrap').clientWidth,a=$('prevPage').querySelector('.a4');if(!a)return;const sc=Math.min(1,(w-8)/a.offsetWidth);$('prevPage').style.transform=`scale(${sc})`;$('prevPage').style.height=(a.offsetHeight*sc)+'px'}
+addEventListener('resize',()=>{if($('prevOv').classList.contains('on'))scalePrev()});
+$('prevPrint').onclick=()=>{try{window.print()}catch(e){toast('ההדפסה לא זמינה במכשיר הזה')}};
+$('prevClose').onclick=()=>{$('prevOv').classList.remove('on');refocus()};
+/* scanning the pallet QR shows its contents */
+function showPalletQR(raw){
+  const t=String(raw).trim();let lbl,when='',body='',warn='';
+  const m2=t.match(/^DSP\|2\|([A-Z]+)\|(\w*)$/i),m=t.match(/^DSP\|1\|([A-Z]+)\|([^|]*)\|(.*)$/i);
+  if(m2){lbl=m2[1].toUpperCase();const no=palN(lbl);when=pallets.closed[no]?'נסגר '+pallets.closed[no]:'משטח פתוח';if(palId(no)!==m2[2]&&m2[2]!=='0')warn=' · ⚠️ הקוד שייך למשטח קודם (לפני איפוס)'}
+  else if(m){lbl=m[1].toUpperCase();when=m[2];body=m[3]}
+  else{toast('קוד משטח לא תקין');return}
+  let rows;
+  if(body){rows=body.split(';').filter(Boolean).map(t=>{const [sku,q]=t.split('*');const k=norm(sku);const it=db&&db.items[k];return{sku:it?it.sku:sku,desc:it?it.desc||'':'',qty:q}})}
+  else{const no=palN(lbl);rows=palletItems(no).map(x=>({sku:x.sku,desc:x.desc,qty:x.qty}))}
+  listKind='qr';
+  $('listT').textContent=`תכולת משטח ${lbl}`;
+  $('listP').textContent=`${rows.length} פריטים · ${fmtN(r4(rows.reduce((a,x)=>a+numv(+x.qty),0)))} יח׳ · ${when}${warn}`;
+  $('listBody').innerHTML=rows.length?rows.map((x,i)=>`<div class="row ok"><div class="a">${esc(x.sku)}</div><div class="b">${esc(x.desc)}</div><div class="c">כמות<strong>${esc(fmtN(+x.qty))}</strong></div></div>`).join(''):'<div class="empty">המשטח ריק</div>';
+  $('listOv').classList.add('on');beep([[1000,.1],[1400,.12]]);
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-palshow]');if(a){showPallet(+a.dataset.palshow);return}
-  const r=e.target.closest('[data-palreopen]');if(r){const no=+r.dataset.palreopen;ask(`לפתוח מחדש את משטח ${no}?`,'הפריטים שתאשר מעכשיו ייכנסו שוב למשטח הזה.','פתח מחדש',()=>{delete pallets.closed[no];pallets.cur=no;store.set('dm_pallets',pallets);renderPallets()})}
+  const r=e.target.closest('[data-palreopen]');if(r){const no=+r.dataset.palreopen;ask(`לפתוח מחדש את משטח ${palL(no)}?`,'הפריטים שתאשר מעכשיו ייכנסו שוב למשטח הזה.','פתח מחדש',()=>{delete pallets.closed[no];pallets.cur=no;store.set('dm_pallets',pallets);renderPallets()})}
 });
 /* ---------- stat boxes open lists ---------- */
 let listKind=null;
 function renderList(){
-  const k=listKind,b=$('listBody');if(!k)return;
+  const k=listKind,b=$('listBody');if(!k||k==='qr')return;
   if(k==='scans'){
     $('listT').textContent='כל הסריקות';$('listP').textContent=`${log.length} סריקות · החדשות למעלה`;
     b.innerHTML=log.length?log.slice().reverse().map(l=>`<div class="row ${l.hit?(handled[l.key]?'ok':''):'miss'}"><div class="a">${esc(l.sku)}<span class="tag ${l.hit?(handled[l.key]?'g':'n'):'n'}">${l.hit?(handled[l.key]?'טופל':'נסרק'):'לא ברשימה'}</span></div><div class="b">${esc(l.t)}${l.desc?' · '+esc(l.desc):''}</div><div class="c">${l.hit?esc(l.loc||''):''}</div><button class="del" type="button" data-delscan="${esc(l.id)}">מחק סריקה</button></div>`).join(''):'<div class="empty">אין סריקות</div>';
@@ -688,7 +818,7 @@ function renderList(){
     const E=Object.entries(handled).sort((a,b)=>String(b[1].t).localeCompare(String(a[1].t)));
     const u=E.reduce((a,[kk])=>a+palletOf(kk),0);
     $('listT').textContent='פריטים שטופלו';$('listP').textContent=`${E.length} פריטים · ${fmtN(r4(u))} יח׳ הועברו`;
-    b.innerHTML=E.length?E.map(([kk,h])=>{const it=(db&&db.items[kk])||{sku:kk,desc:''};const sd=soldOf(kk);return `<div class="row ok"><div class="a">${esc(it.sku)}<span class="tag" style="background:#7a4b12;color:#fff">משטח ${palOf(h)}</span></div><div class="b">${esc(h.t)}${it.desc?' · '+esc(it.desc):''}</div><div class="c">הועבר<strong>${esc(fmtN(palletOf(kk)))}</strong>${sd?'נמכר '+esc(fmtN(sd)):''}</div></div>`}).join(''):'<div class="empty">עדיין לא טופלו פריטים</div>';
+    b.innerHTML=E.length?E.map(([kk,h])=>{const it=(db&&db.items[kk])||{sku:kk,desc:''};const sd=soldOf(kk);return `<div class="row ok"><div class="a">${esc(it.sku)}<span class="tag" style="background:#7a4b12;color:#fff">משטח ${palL(palOf(h))}</span></div><div class="b">${esc(h.t)}${it.desc?' · '+esc(it.desc):''}</div><div class="c">הועבר<strong>${esc(fmtN(palletOf(kk)))}</strong>${sd?'נמכר '+esc(fmtN(sd)):''}</div></div>`}).join(''):'<div class="empty">עדיין לא טופלו פריטים</div>';
   }else if(k==='miss'){
     const m={};log.filter(l=>!l.hit).forEach(l=>{m[l.key]=m[l.key]||{sku:l.sku,n:0,t:''};m[l.key].n++;m[l.key].t=l.t});
     const E=Object.values(m).reverse();
@@ -704,7 +834,7 @@ function renderStats(){
   try{if($('listOv').classList.contains('on'))renderList()}catch(e){}
   $('stScan').textContent=log.length;
   const hk=new Set(log.filter(l=>l.hit).map(l=>l.key));const hd=[...hk].filter(k=>handled[k]).length;
-  $('stHit').textContent=Object.keys(handled).length;try{$('stPal').textContent=palletItems(pallets.cur).length;$('stPalL').textContent=`במשטח ${pallets.cur}`}catch(e){}
+  $('stHit').textContent=Object.keys(handled).length;try{$('stPal').textContent=palletItems(pallets.cur).length;$('stPalL').textContent=`במשטח ${palL(pallets.cur)}`}catch(e){}
   const u=Object.entries(handled).reduce((a,[k,h])=>a+(+(moves[k]??h.qty)||0),0);$('stUnits').textContent=u?`${fmtN(u)} יח׳`:'';
   $('stMiss').textContent=new Set(log.filter(l=>!l.hit).map(l=>l.key)).size;
   $('fileState').textContent=db?`${db.name} · ${Object.keys(db.items).length.toLocaleString('he-IL')} פריטים`:'לא נטען קובץ';
@@ -722,7 +852,7 @@ function renderQuery(){
     return k.includes(qk)||String(it.desc||'').toLowerCase().includes(q)||String(it.loc||'').toLowerCase().includes(q);
   });
   const total=arr.length;arr=arr.slice(0,150);
-  box.innerHTML=total?arr.map(([k,it])=>`<div class="row ${done.has(k)?'ok':'hit'}"><div class="a">${esc(it.sku)}${done.has(k)?'<span class="tag g">טופל</span>':seen.has(k)?'<span class="tag r">נסרק · ממתין</span>':'<span class="tag n">טרם נסרק</span>'}</div><div class="b">${esc(it.desc||'')}</div><div class="c">${esc(it.loc||'—')}<strong>${esc(fmtN(it.qty))}${(it.extra||[]).map(x=>' + '+esc(fmtN(x.qty))).join('')}</strong></div>${handled[k]?`<div class="b" style="grid-column:1/-1;color:#0b6e75;font-weight:700"><span class="tag" style="background:#7a4b12;color:#fff;margin:0 0 0 6px">משטח ${palOf(handled[k])}</span>הועבר ${esc(fmtN(palletOf(k)))} · נמכר ${esc(fmtN(soldOf(k)))} · זמין ${esc(fmtN(availOf(k)))}</div>`:''}</div>`).join('')+(total>150?`<div class="more">מוצגים 150 מתוך ${total.toLocaleString('he-IL')} — צמצם את החיפוש</div>`:''):'<div class="empty">לא נמצאו פריטים</div>';
+  box.innerHTML=total?arr.map(([k,it])=>`<div class="row ${done.has(k)?'ok':'hit'}"><div class="a">${esc(it.sku)}${done.has(k)?'<span class="tag g">טופל</span>':seen.has(k)?'<span class="tag r">נסרק · ממתין</span>':'<span class="tag n">טרם נסרק</span>'}</div><div class="b">${esc(it.desc||'')}</div><div class="c">${esc(it.loc||'—')}<strong>${esc(fmtN(it.qty))}${(it.extra||[]).map(x=>' + '+esc(fmtN(x.qty))).join('')}</strong></div>${handled[k]?`<div class="b" style="grid-column:1/-1;color:#0b6e75;font-weight:700"><span class="tag" style="background:#7a4b12;color:#fff;margin:0 0 0 6px">משטח ${palL(palOf(handled[k]))}</span>הועבר ${esc(fmtN(palletOf(k)))} · נמכר ${esc(fmtN(soldOf(k)))} · זמין ${esc(fmtN(availOf(k)))}</div>`:''}</div>`).join('')+(total>150?`<div class="more">מוצגים 150 מתוך ${total.toLocaleString('he-IL')} — צמצם את החיפוש</div>`:''):'<div class="empty">לא נמצאו פריטים</div>';
 }
 function renderLog(){
   const box=$('logList');
@@ -736,6 +866,7 @@ const renderAll=()=>{renderResult();renderStats();renderQuery();renderLog();rend
 /* ---------- scanning ---------- */
 function handleScan(raw,dupOk){
   const sku=String(raw||'').trim(); if(!sku)return;
+  if(/^DSP\|/i.test(sku)){showPalletQR(sku);return}
   if(cur==='sale'){saleScan(sku);return}
   if(!db){toast('יש לטעון רשימה בפאנל המפתח');beep([[220,.25]]);return}
   const key=norm(sku), it=db.items[key];
@@ -743,7 +874,7 @@ function handleScan(raw,dupOk){
   if(!dupOk){const prev=log.filter(l=>l.key===key);
     if(prev.length){beep([[600,.12],[600,.12]]);vib([60,60,60]);
       const p=prev[prev.length-1];
-      ask('המק״ט הזה כבר נסרק',`${it?it.sku:sku} נסרק כבר ${prev.length===1?'פעם אחת':prev.length+' פעמים'} (אחרונה: ${p.t})${handled[key]?' וכבר סומן כמטופל — במשטח '+palOf(handled[key]):''}. לרשום סריקה נוספת?`,'המשך',()=>handleScan(sku,true));
+      ask('המק״ט הזה כבר נסרק',`${it?it.sku:sku} נסרק כבר ${prev.length===1?'פעם אחת':prev.length+' פעמים'} (אחרונה: ${p.t})${handled[key]?' וכבר סומן כמטופל — במשטח '+palL(palOf(handled[key])):''}. לרשום סריקה נוספת?`,'המשך',()=>handleScan(sku,true));
       $('dlgNo').textContent='ביטול';return}}
   const e={id:newId(),t:now(),sku:it?it.sku:sku,key,hit:!!it,desc:it?it.desc:'',qty:it?it.qty:'',loc:it?it.loc:'',row:it?it.row:'',extra:it?(it.extra||[]):[],added:!!(it&&it.added)};
   log.push(e);last=e;
@@ -763,21 +894,31 @@ const trap=$('trap');let buf='',bt;
 // סריקה נקלטת עם Enter/Tab, או אוטומטית אחרי הפסקה קצרה (כשהסורק לא שולח Enter)
 let tt2;const commitTrap=()=>{clearTimeout(tt2);const v=(buf+trap.value).trim();buf='';trap.value='';if(v.length>=3)handleScan(v)};
 trap.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key==='Tab'){ev.preventDefault();commitTrap()}});
-trap.addEventListener('input',()=>{clearTimeout(tt2);tt2=setTimeout(commitTrap,250)});
+trap.addEventListener('input',()=>{clearTimeout(bt);clearTimeout(tt2);tt2=setTimeout(commitTrap,250)});
 // fallback buffer when nothing is focused (DataWedge keystroke output)
 document.addEventListener('keydown',ev=>{
   const a=document.activeElement;
   if(a===trap||busy())return;
   if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;
   if(ev.key==='Enter'){clearTimeout(bt);if(buf){const v=buf;buf='';handleScan(v)}return}
-  if(ev.key.length===1){buf+=ev.key;clearTimeout(bt);bt=setTimeout(()=>{const v=buf.trim();buf='';if(v.length>=3)handleScan(v)},250)}
+  if(ev.key.length===1){buf+=ev.key;clearTimeout(bt);bt=setTimeout(()=>{if(document.activeElement===trap&&trap.value)return;const v=buf.trim();buf='';if(v.length>=3)handleScan(v)},250)}
 });
-const busy=()=>['devOv','dlgOv','addOv','palOv','shareOv','listOv'].some(id=>$(id).classList.contains('on'));
+const busy=()=>['devOv','dlgOv','addOv','palOv','shareOv','listOv','prevOv'].some(id=>$(id).classList.contains('on'));
 function refocus(){setTimeout(()=>{const a=document.activeElement;if(busy())return;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a!==trap)return;if(cur==='scan'||cur==='sale')try{trap.focus({preventScroll:true})}catch(e){}},120)}
 trap.addEventListener('blur',refocus);
 document.addEventListener('click',refocus);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refocus()});
 
+/* ---------- full screen on the scanner ---------- */
+const isStandalone=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;
+if(isStandalone())document.documentElement.classList.add('standalone');
+const goFull=()=>{try{const el=document.documentElement;if(document.fullscreenElement||!el.requestFullscreen)return;el.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}};
+$('fsBtn').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else goFull()};
+// במסופון (מסך מגע): מעבר אוטומטי למסך מלא בנגיעה או בסריקה הראשונה
+if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(display-mode: fullscreen)').matches){
+  const first=()=>{goFull();removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true)};
+  addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+}
 /* ---------- nav ---------- */
 let cur='scan';
 function show(v){cur=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='query')renderQuery();if(v==='log')renderLog();if(v==='sale')renderSale();refocus()}
@@ -792,7 +933,7 @@ $('exportBtn').onclick=async()=>{
   if(!(await ensureXLSX()))return;
   const scans=log.map(l=>({'זמן':l.t,'מק"ט':l.sku,'תיאור':l.desc,'כמות':l.qty,'מיקום':l.loc,'כמות שהועברה':l.hit&&handled[l.key]?(moves[l.key]??''):'','סטטוס':l.hit?(handled[l.key]?'טופל':'נסרק'):'לא ברשימה'}));
   const seen={},cnt={},lastT={};log.filter(l=>l.hit).forEach(l=>{cnt[l.key]=(cnt[l.key]||0)+1;lastT[l.key]=l.t;seen[l.key]=l});
-  const moveRows=[];Object.entries(seen).forEach(([k,l])=>{const it=db&&db.items[k]||l;[{row:it.row,qty:it.qty,loc:it.loc},...(it.extra||[])].forEach((x,i)=>moveRows.push({'מק"ט':it.sku,'תיאור':it.desc,'כמות (עמודה F)':x.qty,'כמות שהועברה':i===0&&handled[k]?(moves[k]??''):'','מיקום':x.loc,'שורה בגיליון':x.row||'','מס׳ סריקות':cnt[k],'סריקה אחרונה':lastT[k],'סטטוס טיפול':handled[k]?'טופל':'ממתין','משטח':handled[k]?palOf(handled[k]):'','הועבר בתאריך':handled[k]?handled[k].t:'','נמכר':i===0&&handled[k]?soldOf(k):'','נשאר במשטח':i===0&&handled[k]?availOf(k):'','הערה':it.added?'נוסף ידנית':''}))});
+  const moveRows=[];Object.entries(seen).forEach(([k,l])=>{const it=db&&db.items[k]||l;[{row:it.row,qty:it.qty,loc:it.loc},...(it.extra||[])].forEach((x,i)=>moveRows.push({'מק"ט':it.sku,'תיאור':it.desc,'כמות (עמודה F)':x.qty,'כמות שהועברה':i===0&&handled[k]?(moves[k]??''):'','מיקום':x.loc,'שורה בגיליון':x.row||'','מס׳ סריקות':cnt[k],'סריקה אחרונה':lastT[k],'סטטוס טיפול':handled[k]?'טופל':'ממתין','משטח':handled[k]?palL(palOf(handled[k])):'','הועבר בתאריך':handled[k]?handled[k].t:'','נמכר':i===0&&handled[k]?soldOf(k):'','נשאר במשטח':i===0&&handled[k]?availOf(k):'','הערה':it.added?'נוסף ידנית':''}))});
   const done=new Set(Object.keys(handled));
   const todo=[];if(db)Object.entries(db.items).filter(([k])=>!done.has(k)).forEach(([k,it])=>[{row:it.row,qty:it.qty,loc:it.loc},...(it.extra||[])].forEach(x=>todo.push({'מק"ט':it.sku,'תיאור':it.desc,'כמות (עמודה F)':x.qty,'מיקום':x.loc,'שורה בגיליון':x.row})));
   const miss={};log.filter(l=>!l.hit).forEach(l=>{miss[l.key]=miss[l.key]||{'מק"ט':l.sku,'מס׳ סריקות':0,'סריקה אחרונה':''};miss[l.key]['מס׳ סריקות']++;miss[l.key]['סריקה אחרונה']=l.t});
@@ -903,7 +1044,7 @@ $('cmpBtn').onclick=async()=>{
     else st=seen.has(k)?'נסרק · לא אושר':'לא הועבר';
     cnt[st]=(cnt[st]||0)+1;tot.items++;if(fq!=null&&!it.added)tot.fileQ+=fq;if(mq!=null)tot.movedQ+=mq;
     const diff=(h&&mq!=null&&fq!=null)?r4(mq-fq):(!h&&fq!=null?r4(-fq):'');
-    rows.push({'מק"ט':it.sku,'תיאור':it.desc,'מיקום':[...new Set(parts.map(x=>x.loc).filter(Boolean))].join(', '),'שורה בקובץ':parts.map(x=>x.row).filter(Boolean).join(', '),'כמות בקובץ (F)':it.added?'':(fq??''),'כמות שהועברה':mq??(h?'':0),'הפרש':it.added?'':diff,'סטטוס':st,'הועבר בתאריך':h?h.t:'','משטח':h?palOf(h):'','נמכר לגורם חוץ':h?soldOf(k):'','נשאר במשטח':h?availOf(k):''});
+    rows.push({'מק"ט':it.sku,'תיאור':it.desc,'מיקום':[...new Set(parts.map(x=>x.loc).filter(Boolean))].join(', '),'שורה בקובץ':parts.map(x=>x.row).filter(Boolean).join(', '),'כמות בקובץ (F)':it.added?'':(fq??''),'כמות שהועברה':mq??(h?'':0),'הפרש':it.added?'':diff,'סטטוס':st,'הועבר בתאריך':h?h.t:'','משטח':h?palL(palOf(h)):'','נמכר לגורם חוץ':h?soldOf(k):'','נשאר במשטח':h?availOf(k):''});
   }
   const ORD=['הועבר במלואו','הועבר חלקית','הועבר יותר מהרשום','הועבר','נסרק · לא אושר','לא הועבר','נוסף ידנית · הועבר','נוסף ידנית · לא הועבר'];
   const sum=[{'נושא':'פריטים בקובץ (מק״טים)','ערך':tot.items-Object.values(db.items).filter(i=>i.added).length},{'נושא':'סה״כ כמות בקובץ (עמודה F)','ערך':r4(tot.fileQ)},{'נושא':'סה״כ כמות שהועברה לארגז','ערך':r4(tot.movedQ)},{'נושא':'נשאר להעביר (כמות)','ערך':r4(tot.fileQ-tot.movedQ)},{'נושא':'נמכר לגורם חוץ (כמות)','ערך':r4(sales.reduce((a,x)=>a+numv(x.qty),0))},{'נושא':'נשאר במשטח (כמות)','ערך':r4(tot.movedQ-sales.reduce((a,x)=>a+numv(x.qty),0))},{'נושא':'','ערך':''},...ORD.filter(x=>cnt[x]).map(x=>({'נושא':x,'ערך':cnt[x]}))];
@@ -917,6 +1058,7 @@ $('cmpBtn').onclick=async()=>{
 };
 const resetData=()=>{log=[];last=null;moves={};handled={};pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);sales=[];saleKey=null;saleMsg=null;store.set('dm_sales',sales);skipped=[];force=null;rOk=null;rMsg=null;store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);renderAll();toast('הנתונים אופסו · רשימת האקסל נשארה')};
 $('resetBtn').onclick=()=>{if(!log.length&&!Object.keys(moves).length){toast('אין נתונים לאיפוס');return}ask('איפוס נתונים',`יימחקו ${log.length} סריקות, כל הכמויות להעברה, כל סימוני "טופל" ו־${sales.length} מכירות. רשימת האקסל שנטענה תישאר. מומלץ לייצא לאקסל לפני האיפוס.`,'אפס',resetData)};
+$('resetBtn2').onclick=()=>$('resetBtn').click();
 $('clearBtn').onclick=()=>{if(!log.length){toast('ההיסטוריה ריקה');return}ask('לנקות את ההיסטוריה?',`${log.length} סריקות והכמויות להעברה יימחקו. הרשימה שנטענה תישאר. מומלץ לייצא לפני כן.`,'נקה',resetData)};
 
 /* ---------- developer panel ---------- */
