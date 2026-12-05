@@ -822,6 +822,8 @@ function cntBook(nos){
   const units=r4(R.reduce((a,r)=>a+r.qty,0)),skus=[...new Set(R.map(r=>r.sku))],locs=[...new Set(R.map(r=>r.loc))];
   const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
   const add=(aoa,title,w,opt)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=w.map(x=>({wch:x}));if(opt&&opt.freeze)ws['!freeze']={xSplit:0,ySplit:1};XLSX.utils.book_append_sheet(wb,ws,title)};
+  // לשונית ראשונה — זו שכפתור "ייבוא ממסופון אבידן" באפליקציית הספירה קורא (גיליון ראשון, כותרות: מק"ט / תאור / כמות / איתור)
+  add([['מק"ט','תאור','כמות','איתור'],...R.map(r=>[r.sku,r.desc,r.qty,r.loc])],'לייבוא',[16,44,10,14],{freeze:1});
   add([['שדה','ערך'],['שם הספירה',name],['תאריך פתיחה',first],['תאריך הפקת הדוח',nowS],[],['═══ סטטיסטיקה ═══'],['סה"כ יחידות שנספרו',units],['מק"טים שונים',skus.length],['איתורים שונים',locs.length],['סה"כ סריקות',R.length],['מפעילים שונים',1],['מסופונים שונים',1],['סריקה ראשונה',first],['סריקה אחרונה',lastT]],'דף שער',[28,45]);
   add([['איתור 1','איתור 2','איתור 3','מק"ט','תיאור','כמות שנספרה','תעודות במהלך הספירה'],...R.map(r=>[r.loc,'','',r.sku,r.desc,r.qty,''])],'ספירת מלאי נקי',[12,12,12,18,34,13,22],{freeze:1});
   // סיכום לפי מק"ט — מק"ט שנמצא בכמה משטחים מקבל איתור/כמות 2, 3…
