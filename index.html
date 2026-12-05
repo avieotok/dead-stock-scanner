@@ -396,7 +396,8 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
     <h2>קרטונים שנבדקו</h2>
     <div class="list" id="ctnList" style="margin-bottom:18px"></div>
     <h2>משטחים</h2>
-    <div class="list" id="palList" style="margin-bottom:18px"></div>
+    <div class="list" id="palList" style="margin-bottom:10px"></div>
+    <button class="btn sec shopt" type="button" id="palCntAll" style="margin-bottom:18px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>כל המשטחים · קובץ לאפליקציית ספירת מלאי</button>
     <h2>היסטוריית סריקות</h2>
     <div class="acts">
       <button class="btn blue" id="exportBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>ייצוא לאקסל</button>
@@ -487,6 +488,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
 <div class="ov c" id="palOv"><div class="dlg" style="max-width:460px"><h3 id="palT"></h3><p id="palP"></p><div id="palBody" style="max-height:40vh;overflow:auto;margin-bottom:12px"></div>
   <button class="btn sec shopt" type="button" id="palPrint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>תצוגה לפני הדפסה</button>
   <button class="btn blue shopt" type="button" id="palXls"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>אקסל של המשטח (שתף / הורד)</button>
+  <button class="btn sec shopt" type="button" id="palCnt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>קובץ לאפליקציית ספירת מלאי</button>
   <button class="btn sec shopt" type="button" id="palClose">סגור</button></div></div>
 <div class="ov c" id="shareOv"><div class="dlg"><h3>שליחת הקובץ</h3><p id="shareName" style="direction:ltr;text-align:right;overflow-wrap:anywhere"></p>
   <button class="btn shopt" type="button" id="shareGo" style="background:#25a35a;color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>שתף — וואטסאפ, מייל, Drive</button>
@@ -807,6 +809,45 @@ $('palXls').onclick=async()=>{const no=palShown;$('palOv').classList.remove('on'
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   await saveBook(out,`משטח_${palL(no)}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.xlsx`,`יוצא משטח ${palL(no)}`);
 };
+/* ---------- ייצוא בפורמט אפליקציית ספירת המלאי (אותן 7 לשוניות ועמודות) ---------- */
+const cntDT=t=>{t=String(t||'').trim();const m=t.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if(!m)return t;const p=n=>String(n).padStart(2,'0');return `${+m[1]}.${+m[2]}.${m[3]}, ${p(m[4])}:${m[5]}:${p(m[6]||0)}`};
+const cntKey=t=>{const m=String(t).match(/^(\d+)\.(\d+)\.(\d+), (\d+):(\d+):(\d+)/);return m?`${m[3]}${m[2].padStart(2,'0')}${m[1].padStart(2,'0')}${m[4]}${m[5]}${m[6]}`:String(t)};
+function cntBook(nos){
+  const OP='מלאי מת',DEV='DEAD-STOCK',nowS=cntDT(now());
+  const R=[];nos.forEach(no=>palletItems(no).forEach(x=>R.push({sku:String(x.sku),desc:x.desc,qty:numv(x.qty),loc:`משטח ${palL(no)}`,src:x.loc,t:cntDT(x.t)})));
+  R.sort((a,b)=>cntKey(a.t).localeCompare(cntKey(b.t)));
+  const name=nos.length===1?`מלאי מת · משטח ${palL(nos[0])}`:`מלאי מת · משטחים ${nos.map(palL).join(', ')}`;
+  const T=R.map(r=>r.t).filter(Boolean),first=T[0]||nowS,lastT=T[T.length-1]||nowS;
+  const units=r4(R.reduce((a,r)=>a+r.qty,0)),skus=[...new Set(R.map(r=>r.sku))],locs=[...new Set(R.map(r=>r.loc))];
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+  const add=(aoa,title,w,opt)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=w.map(x=>({wch:x}));if(opt&&opt.freeze)ws['!freeze']={xSplit:0,ySplit:1};XLSX.utils.book_append_sheet(wb,ws,title)};
+  add([['שדה','ערך'],['שם הספירה',name],['תאריך פתיחה',first],['תאריך הפקת הדוח',nowS],[],['═══ סטטיסטיקה ═══'],['סה"כ יחידות שנספרו',units],['מק"טים שונים',skus.length],['איתורים שונים',locs.length],['סה"כ סריקות',R.length],['מפעילים שונים',1],['מסופונים שונים',1],['סריקה ראשונה',first],['סריקה אחרונה',lastT]],'דף שער',[28,45]);
+  add([['איתור 1','איתור 2','איתור 3','מק"ט','תיאור','כמות שנספרה','תעודות במהלך הספירה'],...R.map(r=>[r.loc,'','',r.sku,r.desc,r.qty,''])],'ספירת מלאי נקי',[12,12,12,18,34,13,22],{freeze:1});
+  // סיכום לפי מק"ט — מק"ט שנמצא בכמה משטחים מקבל איתור/כמות 2, 3…
+  const by=new Map();R.forEach(r=>{let g=by.get(r.sku);if(!g){g={sku:r.sku,desc:r.desc,tot:0,L:new Map(),f:r.t,l:r.t};by.set(r.sku,g)}g.tot=r4(g.tot+r.qty);g.L.set(r.loc,r4((g.L.get(r.loc)||0)+r.qty));if(cntKey(r.t)<cntKey(g.f))g.f=r.t;if(cntKey(r.t)>cntKey(g.l))g.l=r.t});
+  const G=[...by.values()],mx=Math.max(1,...G.map(g=>g.L.size)),lh=[];for(let i=1;i<=mx;i++)lh.push('איתור '+i,'כמות '+i);
+  add([['התראה','ברקוד (מק"ט)','תיאור','תעודות במהלך הספירה','סה"כ כמות',...lh,'מפעילים','נסרק לראשונה','נסרק לאחרונה'],...G.map(g=>{const c=[];[...g.L].forEach(([l,q])=>c.push(l,q));while(c.length<mx*2)c.push('','');return['',g.sku,g.desc,'',g.tot,...c,OP,g.f,g.l]})],'סיכום לפי מק"ט',[24,18,30,22,12,...lh.map((h,i)=>i%2?9:12),25,20,20]);
+  add([['התראה','תאריך וזמן','מפעיל','מק"ט','תיאור','איתור','כמות','מקור קלט','הערות','סיריאל','מסופון','מזהה מסופון','שם ספירה'],...R.map(r=>['',r.t,OP,r.sku,r.desc,r.loc,r.qty,'מלאי מת · משטח',r.src?'מיקום מקור: '+r.src:'','',OP,DEV,name])],'פירוט סריקות',[24,20,18,18,30,14,10,18,25,18,22,18,20]);
+  add([['מק"ט','תאור','איתור 1','איתור 2','איתור 3','כמות איתורים'],...G.map(g=>{const l=[...g.L.keys()];return[g.sku,g.desc,l[0]||'',l[1]||'',l.slice(2).join(', '),l.length]})],'לפי איתור',[14,45,22,22,22,14]);
+  add([['מפעיל','מסופון','סריקות','סה"כ יחידות','התחיל','עודכן'],[OP,DEV,R.length,units,first,lastT]],'לפי מפעיל',[20,22,12,14,20,20]);
+  const D=new Map();R.forEach(r=>{const d=r.t.split(',')[0];if(!D.has(d))D.set(d,[]);D.get(d).push(r)});
+  const dur=(a,b)=>{const s=x=>{const m=x.match(/(\d+):(\d+)/);return m?(+m[1])*60+(+m[2]):0};const m=Math.max(0,s(b)-s(a));return m>=60?`${Math.floor(m/60)} ש' ${m%60} ד'`:`${m} ד'`};
+  add([['תאריך','מסופון','מפעיל','שעת התחלה','שעת סיום','משך עבודה','סך סריקות','סך יחידות','מק"טים שונים','איתורים שעבד','רשימת מק"טים','רשימת איתורים'],...[...D].map(([d,A])=>{
+      const hm=x=>(x.split(', ')[1]||'').slice(0,5),a=hm(A[0].t),b=hm(A[A.length-1].t),sq=new Map(),lq=new Map();
+      A.forEach(r=>{sq.set(r.sku,r4((sq.get(r.sku)||0)+r.qty));lq.set(r.loc,r4((lq.get(r.loc)||0)+r.qty))});
+      const ls=M=>[...M].sort((x,y)=>y[1]-x[1]).map(([k,q])=>`${k} (×${q})`).join('; ');
+      return[d,DEV,OP,a,b,dur(a,b),A.length,r4(A.reduce((s,r)=>s+r.qty,0)),sq.size,lq.size,ls(sq),ls(lq)]})],'פעילות יומית',[12,22,18,11,11,11,11,11,13,13,80,60]);
+  return {wb,name,n:R.length};
+}
+async function exportCnt(nos){
+  nos=nos.filter(no=>palletItems(no).length);if(!nos.length){toast('אין פריטים במשטחים לייצוא');return}
+  if(!(await ensureXLSX()))return;
+  const {wb}=cntBook(nos),d=new Date(),p=n=>String(n).padStart(2,'0');
+  await saveBook(wb,`ספירת_מלאי_משטח_${nos.map(palL).join('-')}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.xlsx`,'הקובץ מוכן לטעינה באפליקציית ספירת המלאי');
+}
+$('palCnt').onclick=()=>{const no=palShown;$('palOv').classList.remove('on');exportCnt([no])};
+$('palCntAll').onclick=()=>{const nos=[...new Set([pallets.cur,...Object.keys(pallets.closed).map(Number),...Object.values(handled).map(palOf)])].sort((a,b)=>a-b);exportCnt(nos)};
 /* ---------- A4 print: one page, big, QR at the top ---------- */
 const palId=no=>String(pallets.closed[no]||'open').replace(/\D/g,'').slice(-11)||'0';
 const appBase=()=>location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://avieotok.github.io/dead-stock-scanner/';
