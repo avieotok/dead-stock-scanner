@@ -75,7 +75,7 @@ main{flex:1;overflow-y:auto;padding:14px 14px 96px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .addb{margin-top:14px;width:100%}.tag.b{background:light-dark(#e3ecfc,#14264a);color:var(--blue)}
 .rowbtn{grid-column:1/-1;margin-top:8px;height:44px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:700;background:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
 .seg button{height:46px;border-radius:10px;font-weight:700;font-size:15px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .res.route .band{background:#1f4fb0}.res.done .band{background:#0f6b3a}
@@ -249,6 +249,22 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
 .dlg .acts{margin:0}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;transition:.2s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.res.ctn .band{background:#5b3a12}.res.ctn.move .band{background:var(--red)}.res.ctn.keep .band{background:var(--green)}
+.ctnbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f6efe5;border:1px solid #e3d3bd;border-radius:12px;padding:8px 10px;margin-bottom:8px;color:#5b3a12}
+:root[data-theme=dark] .ctnbar{background:#2a2016;border-color:#4a3720;color:#e9c99a}
+.seg .sm{display:none}
+.ctnbar b{font-size:16px}.ctnbar span{flex:1;font-size:13px;min-width:8em}.ctnbar .btn{height:38px;padding:0 12px;font-size:14px}
+.ctnopen{display:flex;gap:8px;margin-top:10px}.ctnopen input{flex:1;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:20px;direction:ltr;text-align:right}
+.ctnq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.ctnq .lab{font-weight:700;font-size:14px;color:var(--red)}.ctnq .all{height:42px;padding:0 10px;font-size:13px}
+.ctnwarn{margin-top:8px;background:var(--amberbg);color:var(--amber);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px}
+.ctnlast{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--mute)}
+.phtop{display:flex;gap:10px;align-items:center;margin-bottom:10px}.phtop img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--bg);flex:none}.phtop p{margin:0;font-size:14px;color:var(--mute)}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--red);border-radius:12px;padding:8px 10px}
+.prow.keep{border-inline-start-color:var(--green)}.prow.unk{border-inline-start-color:var(--line)}
+.prow input[type=checkbox]{width:24px;height:24px}.prow .a{font-weight:800;direction:ltr;text-align:right}.prow .b{grid-column:2;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .q{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:4px}.prow .q input{width:56px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);text-align:center;font-size:17px;font-weight:800}
+.prow .q small{font-size:11px;color:var(--mute)}
 .ract{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:8px;margin-top:12px}
 .ract .confirm{margin:0;height:auto;min-height:60px;font-size:17px;line-height:1.2;padding:6px 10px}
 .ract .skip{margin:0;width:auto;height:auto;min-height:60px;flex-direction:column;gap:0;line-height:1.2}.ract .skip small{font-size:12px;font-weight:500;color:var(--mute)}
@@ -259,6 +275,10 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   body{font-size:15px}
   .top{padding:5px 10px;gap:8px}.logo,.logo svg{width:34px!important;height:34px!important}.top h1{font-size:16px}.top small{font-size:11.5px}.ib{width:38px;height:38px}
   main{padding:6px 8px 58px}
+  .seg .lg{display:none}.seg .sm{display:inline}
+  .ctnbar{padding:6px 8px;gap:5px;flex-wrap:nowrap}#ctnPhoto{padding:0 7px}.ctnbar b{font-size:14px;white-space:nowrap}.ctnbar span{font-size:11.5px;min-width:0;line-height:1.25}.ctnbar .btn{height:34px;padding:0 8px;font-size:13px;flex:none}
+  .ctnq{gap:6px;margin-top:6px}.ctnq .lab{font-size:12.5px;max-width:4.5em;line-height:1.15}.ctnq .all{height:42px;font-size:12px;padding:0 6px;max-width:6.5em;white-space:normal;line-height:1.1}
+  .ctnwarn{margin-top:6px;padding:6px 8px;font-size:12.5px}.ctnlast{margin-top:6px;font-size:12px}.ctnopen input{height:46px}
   .seg{margin-bottom:6px;padding:3px}.seg button{height:34px;font-size:13.5px}.seg button svg{width:15px;height:15px}
   .pbar{padding:5px 8px;margin-bottom:6px;gap:8px;border-radius:12px}.pbar .pn{width:34px;height:34px;font-size:16px;border-radius:9px}.pbar .pi{font-size:12px;line-height:1.25}.pbar .pi b{font-size:14px}.pbar .btn{height:36px;font-size:13.5px;padding:0 10px}
   .res{border-radius:14px}
@@ -295,6 +315,7 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   h2{font-size:18px;margin:2px 0 8px}
 }
 @media (max-width:520px) and (max-height:700px){
+  .m-carton #pbar{display:none}
   .seg button{height:32px}.pbar .pi{font-size:11.5px}
   .upnext{display:none}.res.route .mvnote{display:none}.ract .confirm,.ract .skip{min-height:46px}
   .bigloc strong{font-size:clamp(28px,10vw,38px)}.res.route .band b{font-size:17px}
@@ -318,12 +339,14 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
 <main>
   <section class="view on" id="v-scan">
     <div class="seg" id="modeSeg" role="tablist">
-      <button data-m="free" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>סריקה חופשית</button>
-      <button data-m="route" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>מסלול לפי מיקום</button>
+      <button data-m="free" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><span class="lg">סריקה חופשית</span><span class="sm">חופשית</span></button>
+      <button data-m="route" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="lg">מסלול לפי מיקום</span><span class="sm">מסלול</span></button>
+      <button data-m="carton" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="lg">מיון קרטון</span><span class="sm">קרטון</span></button>
     </div>
     <div class="pbar" id="pbar"></div>
     <div id="result"></div>
     <div id="route" hidden></div>
+    <div id="carton" hidden></div>
     <form class="manual" id="manualForm">
       <input id="manual" placeholder="הקלדת מק״ט ידנית" inputmode="numeric" autocomplete="off" enterkeyhint="search">
       <button class="btn" type="submit">בדוק</button>
@@ -370,6 +393,8 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   </section>
 
   <section class="view" id="v-log">
+    <h2>קרטונים שנבדקו</h2>
+    <div class="list" id="ctnList" style="margin-bottom:18px"></div>
     <h2>משטחים</h2>
     <div class="list" id="palList" style="margin-bottom:18px"></div>
     <h2>היסטוריית סריקות</h2>
@@ -465,6 +490,14 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
   <button class="btn sec shopt" type="button" id="shareDl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>הורד למכשיר</button>
   <p id="shareTip" style="font-size:14px;margin:10px 0 0"></p>
   <button class="btn sec shopt" type="button" id="shareX">ביטול</button></div></div>
+<input type="file" id="photoCam" accept="image/*" capture="environment" hidden><input type="file" id="photoGal" accept="image/*" hidden>
+<div class="ov" id="photoOv"><div class="sheet"><header><h3>תוצאות צילום הקרטון</h3><button class="x" type="button" id="photoX" aria-label="סגור"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="phtop"><img id="photoImg" alt=""><p id="photoP"></p></div><div class="list" id="photoBody"></div>
+  <button class="btn red shopt" type="button" id="photoGo">העבר את המסומנים למשטח</button>
+  <div class="acts" style="margin-top:8px"><button class="btn sec" type="button" id="photoAgain">📷 צלם שוב</button><button class="btn sec" type="button" id="photoPick">מהגלריה</button></div></div></div>
+<div class="ov c" id="ctnOv"><div class="dlg" style="max-width:480px"><h3 id="ctnT"></h3><p id="ctnP"></p><div id="ctnBody" style="max-height:46vh;overflow:auto;margin-bottom:10px"></div>
+  <button class="btn sec shopt" type="button" id="ctnPrint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>הדפס מדבקת "נבדק"</button>
+  <button class="btn sec shopt" type="button" id="ctnClose">סגור</button></div></div>
 <div class="ov c" id="prevOv"><div class="prevbox"><div class="prevbar"><b>תצוגה לפני הדפסה</b><span id="prevInfo"></span></div><div id="prevWrap"><div id="prevPage"></div></div>
   <div class="acts" style="margin:10px 0 0"><button class="btn blue" type="button" id="prevPrint" style="flex:2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>הדפס</button><button class="btn sec" type="button" id="prevClose" style="flex:1">סגור</button></div></div></div>
 <div id="printArea"></div>
@@ -487,7 +520,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const WORK_KEYS=new Set(['dm_log','dm_moves','dm_done','dm_sales','dm_skip','dm_pallets']);let applyingRemote=false,onWorkChange=null;
+const WORK_KEYS=new Set(['dm_log','dm_moves','dm_done','dm_sales','dm_skip','dm_pallets','dm_carton','dm_cartons']);let applyingRemote=false,onWorkChange=null;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(!applyingRemote&&WORK_KEYS.has(k)&&onWorkChange)onWorkChange();return true}catch(e){return false}}};
 const norm=v=>{let s=String(v??'').trim().replace(/\s+/g,'');if(/^\d+\.0+$/.test(s))s=s.replace(/\.0+$/,'');if(/^\d+$/.test(s))s=s.replace(/^0+(?=\d)/,'');return s.toUpperCase()};
 const fmtN=n=>(n===''||n==null)?'—':(typeof n==='number'?n.toLocaleString('he-IL',{maximumFractionDigits:2}):String(n));
@@ -507,6 +540,8 @@ const soldOf=k=>r4(sales.reduce((a,x)=>a+(x.key===k?numv(x.qty):0),0));
 const palletOf=k=>handled[k]?numv(moves[k]??handled[k].qty):0;
 const availOf=k=>r4(palletOf(k)-soldOf(k));
 let pallets=Object.assign({cur:1,closed:{}},store.get('dm_pallets',{}));   // משטח פתוח + משטחים שנסגרו
+let carton=store.get('dm_carton',null);      // קרטון פתוח: {loc,start,moved:{},kept:{},newH:{},ops:[]}
+let cartons=store.get('dm_cartons',[]);     // קרטונים שנבדקו
 let mode=store.get('dm_mode','free');   // free | route
 let skipped=store.get('dm_skip',[]);   // מק"טים שדולגו — חוזרים בסוף המסלול
 let force=null, rOk=null, rMsg=null;     // {key:{t,qty}} — אושר שהועבר לארגז מלאי מת       // {key: כמות להעברה}          // [{t,sku,key,hit,desc,qty,loc}]
@@ -531,7 +566,7 @@ const ICON={
 
 /* ---------- render ---------- */
 const scanCount=k=>log.reduce((n,l)=>n+(l.key===k),0);
-function renderResult(){if(mode==='route'){$('result').innerHTML='';renderRoute();return}$('route').innerHTML='';renderResult0();if(last&&last.hit)wireMove(last.key,renderResult)}
+function renderResult(){if(mode==='carton'){$('result').innerHTML='';$('route').innerHTML='';renderCarton();return}$('carton').innerHTML='';if(mode==='route'){$('result').innerHTML='';renderRoute();return}$('route').innerHTML='';renderResult0();if(last&&last.hit)wireMove(last.key,renderResult)}
 function renderResult0(){
   const r=$('result');
   if(!db){r.innerHTML=`<div class="res nofile"><div class="band">${ICON.nofile}<div><b>לא נטענה רשימה</b><span>פתח את פאנל המפתח (גלגל השיניים) וטען קובץ אקסל</span></div></div></div>`;return}
@@ -608,7 +643,7 @@ function routeDone(k){
 }
 const closeNext=()=>{$('nextOv').classList.remove('on');refocus()};
 $('nextOv').addEventListener('click',e=>{if(e.target===$('nextOv'))closeNext()});
-function setMode(m){mode=m;store.set('dm_mode',m);document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('result').hidden=m==='route';$('route').hidden=m!=='route';rOk=null;rMsg=null;renderResult();refocus()}
+function setMode(m){mode=m;store.set('dm_mode',m);document.body.classList.toggle('m-carton',m==='carton');document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('result').hidden=m!=='free';$('route').hidden=m!=='route';$('carton').hidden=m!=='carton';rOk=null;rMsg=null;renderResult();refocus()}
 document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 /* ---------- sale to external party (from the pallet) ---------- */
 try{$('buyer').value=localStorage.getItem('dm_buyer')||''}catch(e){}
@@ -866,7 +901,171 @@ function renderList(){
 function openList(k){if(k==='pallet'){showPallet(pallets.cur);return}listKind=k;renderList();$('listOv').classList.add('on')}
 document.querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>openList(b.dataset.stat));
 $('listOv').addEventListener('click',e=>{if(e.target===$('listOv')||e.target.closest('#listOv [data-close]')){$('listOv').classList.remove('on');listKind=null;refocus()}});
+/* ---------- carton sorting mode ---------- */
+let ctnLast=null;   // {key,sku,hit}
+const ctnSave=()=>store.set('dm_carton',carton);
+const ctnUnits=o=>r4(Object.values(o||{}).reduce((a,b)=>a+numv(b),0));
+function ctnSetQty(k,newQ){   // כמות של פריט בקרטון הזה → מעדכן גם את הכמות שהועברה למשטח
+  const old=numv(carton.moved[k]),d=r4(newQ-old);if(!d)return true;
+  const tot=r4(numv(moves[k])+d);
+  if(tot<soldOf(k)){toast(`לא ניתן — נמכרו כבר ${fmtN(soldOf(k))} יח׳`);return false}
+  if(newQ<=0){delete carton.moved[k]}else carton.moved[k]=r4(newQ);
+  if(tot<=0&&carton.newH[k]){delete moves[k];delete handled[k];delete carton.newH[k]}
+  else{moves[k]=tot;if(!handled[k]){handled[k]={t:now(),qty:tot,pallet:pallets.cur};carton.newH[k]=1}}
+  store.set('dm_moves',moves);store.set('dm_done',handled);ctnSave();return true;
+}
+function cartonScan(sku){
+  if(!carton){toast('פתח קודם קרטון — הזן את המיקום שלו');beep([[300,.2]]);return}
+  const key=norm(sku),it=db.items[key];
+  const e={id:newId(),t:now(),sku:it?it.sku:sku,key,hit:!!it,desc:it?it.desc:'',qty:it?it.qty:'',loc:carton.loc,row:it?it.row:'',extra:[],carton:carton.loc};
+  log.push(e);store.set('dm_log',log);last=e;
+  if(it){
+    if(!ctnSetQty(key,numv(carton.moved[key])+1)){log.pop();store.set('dm_log',log);return}
+    carton.ops.push({key,type:'m',id:e.id});beep([[1400,.1],[1800,.15]]);vib([90,40,90]);
+  }else{
+    carton.kept[key]=(carton.kept[key]||0)+1;carton.ops.push({key,type:'k',id:e.id});beep([[900,.12]]);vib(50);
+  }
+  ctnSave();ctnLast={key,sku:e.sku,hit:!!it};show('scan');renderResult();renderStats();
+}
+function ctnUndo(){
+  if(!carton||!carton.ops.length){toast('אין מה לבטל');return}
+  const op=carton.ops[carton.ops.length-1];
+  const n=op.n||1;
+  if(op.type==='m'){if(!ctnSetQty(op.key,r4(numv(carton.moved[op.key])-n)))return}
+  else{carton.kept[op.key]=(carton.kept[op.key]||n)-n;if(carton.kept[op.key]<=0)delete carton.kept[op.key]}
+  carton.ops.pop();log=log.filter(l=>l.id!==op.id);store.set('dm_log',log);ctnSave();
+  const prev=carton.ops[carton.ops.length-1];ctnLast=prev?{key:prev.key,sku:(db.items[prev.key]||{sku:prev.key}).sku,hit:prev.type==='m'}:null;
+  toast('הסריקה האחרונה בוטלה');renderResult();renderStats();
+}
+function ctnOpen(loc){loc=String(loc||'').trim()||'ללא מיקום';carton={loc,start:now(),moved:{},kept:{},newH:{},ops:[]};ctnLast=null;ctnSave();toast(`קרטון ${loc} נפתח — סרוק את הפריטים`);renderResult();refocus()}
+function ctnSummaryHtml(c){
+  const mv=Object.entries(c.moved).map(([k,q])=>{const it=db&&db.items[k]||{sku:k,desc:''};return `<tr style="border-bottom:1px solid var(--line)"><td style="padding:6px 4px;direction:ltr;text-align:right;font-weight:700">${esc(it.sku)}</td><td style="padding:6px 4px">${esc((it.desc||'').slice(0,32))}</td><td style="padding:6px 4px;text-align:left;font-weight:800">${esc(fmtN(q))}</td></tr>`}).join('');
+  return mv?`<div class="sec-t" style="margin-top:0">הועבר למשטח</div><table style="width:100%;border-collapse:collapse;font-size:14px">${mv}</table>`:'<div class="empty" style="padding:16px">לא נמצא מלאי מת בקרטון</div>';
+}
+let ctnShown=null;
+function ctnFinish(){
+  if(!carton)return;
+  const c=carton,mvU=ctnUnits(c.moved),kpU=ctnUnits(c.kept);
+  ask(`סיום קרטון ${c.loc}`,`הועברו למשטח ${fmtN(mvU)} יח׳ (${Object.keys(c.moved).length} מק״טים). נשארו בקרטון ${fmtN(kpU)} יח׳ שאינן מלאי מת.`,'סיים קרטון',()=>{
+    const rec={loc:c.loc,start:c.start,end:now(),moved:c.moved,kept:c.kept,pallet:pallets.cur};
+    cartons.push(rec);store.set('dm_cartons',cartons);carton=null;ctnLast=null;ctnSave();renderResult();renderStats();showCtn(cartons.length-1);
+  });
+}
+function showCtn(i){
+  const c=cartons[i];if(!c)return;ctnShown=i;
+  $('ctnT').textContent=`קרטון ${c.loc} · נבדק`;
+  $('ctnP').textContent=`${c.end} · הועברו ${fmtN(ctnUnits(c.moved))} יח׳ למשטח ${palL(c.pallet)} · נשארו בקרטון ${fmtN(ctnUnits(c.kept))} יח׳`;
+  $('ctnBody').innerHTML=ctnSummaryHtml(c);$('ctnOv').classList.add('on');
+}
+$('ctnClose').onclick=()=>{$('ctnOv').classList.remove('on');refocus()};
+$('ctnPrint').onclick=()=>{const c=cartons[ctnShown];if(!c)return;
+  $('printArea').innerHTML=`<div class="a4" style="--fs:16pt;justify-content:flex-start"><div style="font-size:120pt;font-weight:800;line-height:1;text-align:center;margin-top:20mm">נבדק ✓</div>
+  <div style="font-size:40pt;font-weight:800;text-align:center;margin-top:10mm;direction:ltr">${esc(c.loc)}</div>
+  <div style="font-size:20pt;text-align:center;margin-top:8mm;line-height:1.5">${esc(c.end)}<br>הוצאו למלאי מת: ${fmtN(ctnUnits(c.moved))} יח׳ (${Object.keys(c.moved).length} מק״טים) · משטח ${palL(c.pallet)}<br>נשארו בקרטון: ${fmtN(ctnUnits(c.kept))} יח׳</div></div>`;
+  $('ctnOv').classList.remove('on');setTimeout(()=>{try{window.print()}catch(e){toast('ההדפסה לא זמינה במכשיר הזה')}},150);
+};
+function renderCartons(){
+  const el=$('ctnList');if(!el)return;
+  el.innerHTML=cartons.length?cartons.map((c,i)=>({c,i})).reverse().map(({c,i})=>`<div class="row ok"><div class="a">${esc(c.loc)}<span class="tag" style="background:#5b3a12;color:#fff">נבדק</span></div><div class="b">${esc(c.end)} · משטח ${palL(c.pallet)}</div><div class="c">למשטח<strong>${esc(fmtN(ctnUnits(c.moved)))}</strong></div><button class="del" type="button" data-ctnshow="${i}">פירוט</button></div>`).join(''):'<div class="empty" style="padding:16px">עדיין לא נבדקו קרטונים</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctnshow]');if(b)showCtn(+b.dataset.ctnshow)});
+/* ---------- photo of a carton: read all barcodes in one picture ---------- */
+let photoRes=[];
+async function detectAllBarcodes(file){
+  if(!('BarcodeDetector' in window))return{err:'nosupport'};
+  let fm=[];try{fm=await BarcodeDetector.getSupportedFormats()}catch(e){}
+  const want=['code_128','code_39','code_93','itf','ean_13','ean_8','upc_a','upc_e','codabar','qr_code','data_matrix','pdf417'];
+  const det=new BarcodeDetector(fm.length?{formats:fm.filter(f=>want.includes(f))}:undefined);
+  const bmp=await createImageBitmap(file);
+  const passCount=async src=>{const m=new Map();try{for(const r of await det.detect(src)){const v=String(r.rawValue||'').trim();if(v)m.set(v,(m.get(v)||0)+1)}}catch(e){}return m};
+  const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+  const passes=[];
+  passes.push(await passCount(bmp));
+  // סיבוב 90° — למדבקות שמודבקות לאורך
+  {const c=canvas(bmp.height,bmp.width),x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(Math.PI/2);x.drawImage(bmp,-bmp.width/2,-bmp.height/2);passes.push(await passCount(c))}
+  // חלוקה לאריחים מוגדלים — למדבקות קטנות בתמונה גדולה
+  const tiles=new Map();
+  for(const n of [2,3]){const tw=bmp.width/n,th=bmp.height/n,ov=0.2;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const sx=Math.max(0,(i-ov)*tw),sy=Math.max(0,(j-ov)*th),sw=Math.min(bmp.width-sx,tw*(1+2*ov)),sh=Math.min(bmp.height-sy,th*(1+2*ov));
+      const sc=Math.min(2.5,1600/Math.max(sw,sh)),c=canvas(Math.round(sw*sc),Math.round(sh*sc));c.getContext('2d').drawImage(bmp,sx,sy,sw,sh,0,0,c.width,c.height);
+      for(const [v] of await passCount(c))if(!tiles.has(v))tiles.set(v,1);
+    }}
+  const out=new Map();
+  for(const m of passes)for(const [v,n] of m)out.set(v,Math.max(out.get(v)||0,n));
+  for(const [v] of tiles)if(!out.has(v))out.set(v,1);
+  return{codes:[...out.entries()]};
+}
+function openPhoto(cam){if(!carton){toast('פתח קודם קרטון');return}$(cam?'photoCam':'photoGal').value='';$(cam?'photoCam':'photoGal').click()}
+async function onPhoto(file){
+  if(!file)return;
+  $('photoImg').src=URL.createObjectURL(file);$('photoBody').innerHTML='<div class="empty">מזהה ברקודים…</div>';$('photoP').textContent='';$('photoGo').hidden=true;$('photoOv').classList.add('on');
+  const r=await detectAllBarcodes(file);
+  if(r.err==='nosupport'){$('photoBody').innerHTML='<div class="empty">הדפדפן במכשיר הזה לא תומך בזיהוי ברקודים מתמונה. שלח את התמונה ל־Claude, או סרוק את המדבקות רגיל.</div>';return}
+  const codes=r.codes||[];
+  photoRes=codes.filter(([v])=>!/^DSP\||#p-|\/p\//i.test(v)).map(([v,n])=>{const k=norm(v),it=db.items[k];return{v,k,n,it}});
+  const dead=photoRes.filter(x=>x.it),keep=photoRes.filter(x=>!x.it);
+  $('photoP').textContent=codes.length?`זוהו ${codes.length} ברקודים · ${dead.length} מלאי מת · ${keep.length} להשאיר. מדבקה שלא מופיעה כאן — סרוק אותה רגיל.`:'לא זוהו ברקודים. נסה לצלם קרוב יותר, ישר מול המדבקות ובאור טוב.';
+  $('photoBody').innerHTML=dead.map((x,i)=>{const f=typeof x.it.qty==='number'?x.it.qty:null;return `<div class="prow"><input type="checkbox" data-pi="${i}" checked><div class="a">${esc(x.it.sku)}</div><div class="b">${esc(x.it.desc||'')}${x.it.loc?' · '+esc(x.it.loc):''}</div><div class="q"><input type="number" inputmode="decimal" min="0" step="any" value="${x.n}" data-pq="${i}"><small>${f!=null?'מתוך '+esc(fmtN(f)):''}</small></div></div>`}).join('')+
+    keep.map(x=>`<div class="prow keep"><span>🟢</span><div class="a">${esc(x.v)}</div><div class="b">לא מלאי מת · להשאיר בקרטון${x.n>1?' · '+x.n+' מדבקות':''}</div><div class="q"></div></div>`).join('')||'<div class="empty">—</div>';
+  photoRes.dead=dead;photoRes.keep=keep;
+  $('photoGo').hidden=!dead.length;$('photoGo').textContent=`העבר ${dead.length} פריטים מסומנים למשטח ${palL(pallets.cur)}`;
+}
+$('photoCam').addEventListener('change',e=>onPhoto(e.target.files[0]));
+$('photoGal').addEventListener('change',e=>onPhoto(e.target.files[0]));
+$('photoX').onclick=()=>{$('photoOv').classList.remove('on');refocus()};
+$('photoAgain').onclick=()=>openPhoto(true);$('photoPick').onclick=()=>openPhoto(false);
+$('photoGo').onclick=()=>{
+  if(!carton)return;let moved=0,units=0;
+  (photoRes.dead||[]).forEach((x,i)=>{
+    const cb=document.querySelector(`[data-pi="${i}"]`),q=r4(+document.querySelector(`[data-pq="${i}"]`).value||0);
+    if(!cb||!cb.checked||q<=0)return;
+    const e={id:newId(),t:now(),sku:x.it.sku,key:x.k,hit:true,desc:x.it.desc||'',qty:x.it.qty,loc:carton.loc,row:x.it.row||'',extra:[],carton:carton.loc,photo:1};
+    log.push(e);
+    if(ctnSetQty(x.k,r4(numv(carton.moved[x.k])+q))){carton.ops.push({key:x.k,type:'m',id:e.id,n:q});moved++;units+=q;ctnLast={key:x.k,sku:x.it.sku,hit:true}}else log.pop();
+  });
+  (photoRes.keep||[]).forEach(x=>{const e={id:newId(),t:now(),sku:x.v,key:x.k,hit:false,desc:'',qty:'',loc:carton.loc,row:'',extra:[],carton:carton.loc,photo:1};log.push(e);carton.kept[x.k]=(carton.kept[x.k]||0)+x.n;carton.ops.push({key:x.k,type:'k',id:e.id,n:x.n})});
+  store.set('dm_log',log);ctnSave();$('photoOv').classList.remove('on');
+  beep([[1400,.1],[1800,.15]]);toast(`הועברו ${moved} פריטים (${fmtN(r4(units))} יח׳) למשטח ${palL(pallets.cur)}`);renderResult();renderStats();refocus();
+};
+function renderCarton(){
+  const r=$('carton');
+  if(!db){r.innerHTML=`<div class="res nofile"><div class="band">${ICON.nofile}<div><b>לא נטענה רשימה</b><span>פתח את פאנל המפתח וטען קובץ אקסל</span></div></div></div>`;return}
+  if(!carton){
+    r.innerHTML=`<div class="res ctn"><div class="band"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><div><b>פתיחת קרטון</b><span>הזן את המיקום של הקרטון, ואז סרוק את הפריטים שבו</span></div></div>
+    <div class="body"><form class="ctnopen" id="ctnForm"><input id="ctnLoc" placeholder="מיקום, למשל 30C3" autocomplete="off" enterkeyhint="go"><button class="btn" type="submit">התחל</button></form>
+    <div class="ctnlast">כל סריקה של מלאי מת נכנסת אוטומטית למשטח ${palL(pallets.cur)} · סריקה נוספת של אותו פריט מוסיפה יחידה</div></div></div>`;
+    $('ctnForm').onsubmit=ev=>{ev.preventDefault();ctnOpen($('ctnLoc').value)};return;
+  }
+  const c=carton,mvU=ctnUnits(c.moved),kpU=ctnUnits(c.kept);
+  let card='';
+  if(!ctnLast){
+    card=`<div class="res ctn"><div class="band">${ICON.idle}<div><b>סרוק פריט מהקרטון</b><span>אדום = למשטח · ירוק = נשאר בקרטון · או 📷 צלם את כל המדבקות</span></div></div></div>`;
+  }else if(ctnLast.hit){
+    const k=ctnLast.key,it=db.items[k]||{sku:k,desc:''},q=numv(c.moved[k]),tot=numv(moves[k]),f=typeof it.qty==='number'?it.qty:null;
+    const over=f!=null&&tot>f;
+    card=`<div class="res ctn move flash"><div class="band">${ICON.hit}<div><b>למשטח ${palL(handled[k]?palOf(handled[k]):pallets.cur)}</b><span>מלאי מת · נרשם אוטומטית</span></div></div>
+    <div class="body"><div class="sku">${esc(it.sku)}</div><div class="desc">${esc(it.desc||'')}</div>
+    <div class="ctnq"><span class="lab">כמות מהקרטון</span><div class="step"><button type="button" id="cqPlus" aria-label="הוסף">+</button><input id="cqIn" type="number" inputmode="decimal" min="0" step="any" value="${q}" enterkeyhint="done"><button type="button" id="cqMinus" aria-label="הפחת">−</button></div>${f!=null?`<button class="btn sec all" type="button" id="cqAll">כל הכמות (${esc(fmtN(f))})</button>`:'<span></span>'}</div>
+    <div class="ctnlast"><span>בקובץ (עמודה F): <b>${esc(fmtN(f??'—'))}</b></span><span>הועבר בסך הכול: <b>${esc(fmtN(tot))}</b></span></div>
+    ${over?`<div class="ctnwarn">⚠️ הועבר יותר מהכמות שבקובץ (${esc(fmtN(f))}) — כנראה שהיתר אינו מלאי מת. השאר אותו בקרטון.</div>`:''}</div></div>`;
+  }else{
+    card=`<div class="res ctn keep flash"><div class="band">${ICON.miss}<div><b>השאר בקרטון</b><span>לא מלאי מת</span></div></div><div class="body"><div class="sku">${esc(ctnLast.sku)}</div><div class="desc">המק״ט לא נמצא ברשימת מלאי המת</div></div></div>`;
+  }
+  r.innerHTML=`<div class="ctnbar"><b>קרטון ${esc(c.loc)}</b><span>למשטח: ${fmtN(mvU)} יח׳ (${Object.keys(c.moved).length} מק״טים) · נשאר: ${fmtN(kpU)} יח׳</span><button class="btn sec" type="button" id="ctnPhoto" title="צלם את המדבקות שבקרטון">📷 צלם</button><button class="btn sec" type="button" id="ctnUndo" ${c.ops.length?'':'disabled'}>↶ בטל</button><button class="btn" type="button" id="ctnEnd">סיום קרטון</button></div>${card}`;
+  $('ctnUndo').onclick=ctnUndo;$('ctnEnd').onclick=ctnFinish;$('ctnPhoto').onclick=()=>openPhoto(true);
+  const inp=$('cqIn');
+  if(inp){const k=ctnLast.key,it=db.items[k]||{};
+    const setQ=v=>{v=Math.max(0,r4(+v||0));if(ctnSetQty(k,v)){if(v===0){carton.ops=carton.ops.filter(o=>!(o.key===k&&o.type==='m'))}ctnSave();renderResult();renderStats()}else inp.value=numv(carton.moved[k])};
+    $('cqPlus').onclick=()=>setQ(numv(carton.moved[k])+1);
+    $('cqMinus').onclick=()=>setQ(numv(carton.moved[k])-1);
+    inp.addEventListener('change',()=>setQ(inp.value));
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();setQ(inp.value);inp.blur();refocus()}});
+    const all=$('cqAll');if(all)all.onclick=()=>setQ(Math.max(numv(carton.moved[k]),r4(numv(carton.moved[k])+(numv(it.qty)-numv(moves[k])))));
+  }
+}
 function renderStats(){
+  try{renderCartons()}catch(e){}
   try{renderPallets()}catch(e){}
   try{if($('listOv').classList.contains('on'))renderList()}catch(e){}
   $('stScan').textContent=log.length;
@@ -906,6 +1105,7 @@ function handleScan(raw,dupOk){
   if(/^DSP\||#p-[A-Z]+-\w*\s*$|\/p\/[A-Z]+-\w+-\w+\.html\s*$/i.test(sku)){showPalletQR(sku);return}
   if(cur==='sale'){saleScan(sku);return}
   if(!db){toast('יש לטעון רשימה בפאנל המפתח');beep([[220,.25]]);return}
+  if(mode==='carton'){cartonScan(sku);return}
   const key=norm(sku), it=db.items[key];
   // אזהרה על סריקה כפולה — הסריקה נרשמת רק אם בוחרים להמשיך
   if(!dupOk){const prev=log.filter(l=>l.key===key);
@@ -940,7 +1140,7 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='Enter'){clearTimeout(bt);if(buf){const v=buf;buf='';handleScan(v)}return}
   if(ev.key.length===1){buf+=ev.key;clearTimeout(bt);bt=setTimeout(()=>{if(document.activeElement===trap&&trap.value)return;const v=buf.trim();buf='';if(v.length>=3)handleScan(v)},250)}
 });
-const busy=()=>['devOv','dlgOv','addOv','palOv','shareOv','listOv','prevOv'].some(id=>$(id).classList.contains('on'));
+const busy=()=>['devOv','dlgOv','addOv','palOv','shareOv','listOv','prevOv','ctnOv','photoOv'].some(id=>$(id).classList.contains('on'));
 function refocus(){setTimeout(()=>{const a=document.activeElement;if(busy())return;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a!==trap)return;if(cur==='scan'||cur==='sale')try{trap.focus({preventScroll:true})}catch(e){}},120)}
 trap.addEventListener('blur',refocus);
 document.addEventListener('click',refocus);
@@ -1093,7 +1293,7 @@ $('cmpBtn').onclick=async()=>{
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   await saveBook(out,`השוואה_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,`יוצאה השוואה · ${Object.keys(handled).length} פריטים הועברו`);
 };
-const resetData=()=>{log=[];last=null;moves={};handled={};pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);sales=[];saleKey=null;saleMsg=null;store.set('dm_sales',sales);skipped=[];force=null;rOk=null;rMsg=null;store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);renderAll();toast('הנתונים אופסו · רשימת האקסל נשארה')};
+const resetData=()=>{log=[];last=null;moves={};handled={};carton=null;cartons=[];store.set('dm_carton',carton);store.set('dm_cartons',cartons);pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);sales=[];saleKey=null;saleMsg=null;store.set('dm_sales',sales);skipped=[];force=null;rOk=null;rMsg=null;store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);renderAll();toast('הנתונים אופסו · רשימת האקסל נשארה')};
 $('resetBtn').onclick=()=>{if(!log.length&&!Object.keys(moves).length){toast('אין נתונים לאיפוס');return}ask('איפוס נתונים',`יימחקו ${log.length} סריקות, כל הכמויות להעברה, כל סימוני "טופל" ו־${sales.length} מכירות. רשימת האקסל שנטענה תישאר. מומלץ לייצא לאקסל לפני האיפוס.`,'אפס',resetData)};
 $('resetBtn2').onclick=()=>$('resetBtn').click();
 $('clearBtn').onclick=()=>{if(!log.length){toast('ההיסטוריה ריקה');return}ask('לנקות את ההיסטוריה?',`${log.length} סריקות והכמויות להעברה יימחקו. הרשימה שנטענה תישאר. מומלץ לייצא לפני כן.`,'נקה',resetData)};
@@ -1271,7 +1471,7 @@ async function pushWork(){
     for(let attempt=0;attempt<2;attempt++){
       let sha;const g=await gh('/contents/'+WORK_FILE);
       if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error(ghErr(g));
-      const payload={v:1,at:new Date().toISOString(),by:devId,log,moves,handled,sales,skipped,pallets,added:addedItems()};
+      const payload={v:1,at:new Date().toISOString(),by:devId,log,moves,handled,sales,skipped,pallets,carton,cartons,added:addedItems()};
       const body={message:'נתוני עבודה '+now(),content:b64e(JSON.stringify(payload))};if(sha)body.sha=sha;
       const r=await gh('/contents/'+WORK_FILE,{method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
       if(r.status===409||r.status===422)continue;
@@ -1298,6 +1498,7 @@ async function pullWork(manual){
       log=(d.log||[]).map(l=>l.id?l:Object.assign(l,{id:newId()}));moves=d.moves||{};handled=d.handled||{};sales=d.sales||[];skipped=d.skipped||[];
       store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);store.set('dm_sales',sales);store.set('dm_skip',skipped);
       if(d.pallets){pallets=Object.assign({cur:1,closed:{}},d.pallets);store.set('dm_pallets',pallets)}
+      if('carton' in d){carton=d.carton;store.set('dm_carton',carton)}if(d.cartons){cartons=d.cartons;store.set('dm_cartons',cartons)}
       if(db&&d.added){for(const [k,it] of Object.entries(d.added))if(!db.items[k]||db.items[k].added)db.items[k]=it;store.set('dm_items',db)}
     }finally{applyingRemote=false}
     last=null;force=null;rOk=null;rMsg=null;saleKey=null;renderAll();

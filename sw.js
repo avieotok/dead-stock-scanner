@@ -1,6 +1,6 @@
 // שומר את האפליקציה במכשיר כך שתיפתח גם בלי אינטרנט.
 // בכל עדכון גרסה — להעלות את המספר.
-const CACHE = 'dead-stock-v21';
+const CACHE = 'dead-stock-v23';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
