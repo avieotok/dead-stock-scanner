@@ -24,7 +24,7 @@
 --blue:#1f5fd6;--amber:#b86e00;--amberbg:light-dark(#fff3dc,#332508)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
+[hidden]{display:none!important}#dlgP{white-space:pre-line}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:inherit}
@@ -445,6 +445,11 @@ nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height
       <div class="prev" id="mPrev"></div>
       <button class="btn red" id="mLoad" style="width:100%">טען לאפליקציה</button>
     </div>
+    <div class="sec-t">גיבוי ושחזור</div>
+    <div class="info" id="bkInfo" style="margin-bottom:8px">הגיבוי שומר את הרשימה ואת כל העבודה: סריקות, העברות, משטחים, מכירות וקרטונים.</div>
+    <div class="acts"><button class="btn blue" type="button" id="bkNow">גיבוי לקובץ</button><button class="btn sec" type="button" id="bkRestore">שחזור מקובץ</button></div>
+    <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    <details class="sq" id="bkAutoBox"><summary>גיבויים אוטומטיים במכשיר</summary><div id="bkList" style="margin-top:8px"></div></details>
     <div class="sec-t">סנכרון בין מחשב למסופון</div>
     <div class="info syncst"><i id="sDot"></i><span id="syncState">לא מוגדר חיבור</span></div>
     <div class="fld"><label for="sRepo">מאגר נתונים</label><input id="sRepo" class="ltr" placeholder="avieotok/dead-stock-data" autocomplete="off" spellcheck="false"></div>
@@ -760,7 +765,10 @@ async function saveBook(out,name,msg){
   }catch(e){toast('הייצוא נכשל: '+e.message)}
 }
 $('shareGo').onclick=async()=>{const j=shareJob;if(!j)return;$('shareOv').classList.remove('on');try{await navigator.share({files:[j.file],title:j.name});toast('הקובץ שותף')}catch(e){if(!(e&&e.name==='AbortError'))toast('השיתוף נכשל — נסה "הורד למכשיר"')}refocus()};
-$('shareDl').onclick=()=>{const j=shareJob;if(!j)return;$('shareOv').classList.remove('on');try{XLSX.writeFile(j.out,j.name);toast(j.msg||'הקובץ נשמר בהורדות')}catch(e){toast('ההורדה נכשלה: '+e.message)}refocus()};
+$('shareDl').onclick=()=>{const j=shareJob;if(!j)return;$('shareOv').classList.remove('on');try{if(j.out)XLSX.writeFile(j.out,j.name);else{const a=document.createElement('a');a.href=URL.createObjectURL(j.file);a.download=j.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}toast(j.msg||'הקובץ נשמר בהורדות')}catch(e){toast('ההורדה נכשלה: '+e.message)}refocus()};
+function saveFile(file,msg){try{const can=!!(navigator.canShare&&(()=>{try{return navigator.canShare({files:[file]})}catch(e){return false}})());
+  shareJob={out:null,name:file.name,file,msg};$('shareName').textContent=file.name;$('shareGo').hidden=!can;
+  $('shareTip').textContent=can?'אפשר לשלוח לעצמך בוואטסאפ / מייל, או להוריד למכשיר.':'הקובץ יישמר בתיקיית ההורדות.';$('shareOv').classList.add('on')}catch(e){toast('השמירה נכשלה: '+e.message)}}
 $('shareX').onclick=()=>{$('shareOv').classList.remove('on');refocus()};
 /* ---------- pallets ---------- */
 const palOf=h=>h&&h.pallet?h.pallet:1;
@@ -1363,7 +1371,7 @@ $('cmpBtn').onclick=async()=>{
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   await saveBook(out,`השוואה_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`,`יוצאה השוואה · ${Object.keys(handled).length} פריטים הועברו`);
 };
-const resetData=()=>{newEpoch();log=[];last=null;moves={};handled={};carton=null;cartons=[];store.set('dm_carton',carton);store.set('dm_cartons',cartons);pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);sales=[];saleKey=null;saleMsg=null;store.set('dm_sales',sales);skipped=[];force=null;rOk=null;rMsg=null;store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);renderAll();toast('הנתונים אופסו · רשימת האקסל נשארה')};
+const resetData=()=>{bkSnap('לפני איפוס נתונים',true);newEpoch();log=[];last=null;moves={};handled={};carton=null;cartons=[];store.set('dm_carton',carton);store.set('dm_cartons',cartons);pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);sales=[];saleKey=null;saleMsg=null;store.set('dm_sales',sales);skipped=[];force=null;rOk=null;rMsg=null;store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);renderAll();toast('הנתונים אופסו · רשימת האקסל נשארה')};
 $('resetBtn').onclick=()=>{if(!log.length&&!Object.keys(moves).length){toast('אין נתונים לאיפוס');return}ask('איפוס נתונים',`יימחקו ${log.length} סריקות, כל הכמויות להעברה, כל סימוני "טופל" ו־${sales.length} מכירות. רשימת האקסל שנטענה תישאר. מומלץ לייצא לאקסל לפני האיפוס.`,'אפס',resetData)};
 $('resetBtn2').onclick=()=>$('resetBtn').click();
 $('clearBtn').onclick=()=>{if(!log.length){toast('ההיסטוריה ריקה');return}ask('לנקות את ההיסטוריה?',`${log.length} סריקות והכמויות להעברה יימחקו. הרשימה שנטענה תישאר. מומלץ לייצא לפני כן.`,'נקה',resetData)};
@@ -1452,12 +1460,13 @@ $('mLoad').onclick=()=>{
   for(const r of body){const a=[];for(let i=0;i<r.length;i++)a.push(enc(r[i]));raws[r.__row]=a}
   const locFilled=+$('mLoc').value<0&&CL&&$('mFill').checked;
   const doLoad=()=>{
+    bkSnap('לפני החלפת רשימה',true);
     db={name:wb._name,sheet:wb.SheetNames[+$('mSheet').value],loadedAt:now(),items,raws,header:$('mHead').checked?(rows[0]||[]).map(enc):null,locFilled,cols:{s:+$('mSku').value,q:+$('mQty').value,l:+$('mLoc').value,d:+$('mDesc').value,n:Math.max(1,...rows.map(r=>r.length))}};
     if(!store.set('dm_items',db))toast('הרשימה נטענה, אך לא נשמרה במכשיר (גדולה מדי)');else{const v=Object.values(items);toast(`נטענו ${v.length.toLocaleString('he-IL')} פריטים מ"${wb.SheetNames[+$('mSheet').value]}" · ${v.filter(x=>x.loc).length} עם מיקום`)}
     last=null;renderAll();closeDev();
     if(sync.auto&&sync.token&&sync.repo)pushList();
   };
-  if(log.length){ask('רשימה חדשה נטענת','יש '+log.length+' סריקות בהיסטוריה. לנקות אותן או להשאיר?','נקה היסטוריה',()=>{newEpoch();log=[];moves={};handled={};sales=[];skipped=[];force=null;pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);store.set('dm_sales',sales);store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);doLoad()},doLoad);$('dlgNo').textContent='השאר'}
+  if(log.length){ask('רשימה חדשה נטענת','יש '+log.length+' סריקות בהיסטוריה. לנקות אותן או להשאיר?','נקה היסטוריה',()=>{bkSnap('לפני טעינת רשימה חדשה',true);newEpoch();log=[];moves={};handled={};sales=[];skipped=[];force=null;pallets={cur:1,closed:{}};store.set('dm_pallets',pallets);store.set('dm_sales',sales);store.set('dm_skip',skipped);store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);doLoad()},doLoad);$('dlgNo').textContent='השאר'}
   else doLoad();
 };
 $('wipeFile').onclick=()=>{if(!db){toast('אין רשימה טעונה');return}ask('למחוק את הרשימה?','הרשימה תוסר מהמכשיר. היסטוריית הסריקות תישאר.','מחק',()=>{db=null;last=null;try{localStorage.removeItem('dm_items')}catch(e){}renderAll()})};
@@ -1541,8 +1550,9 @@ function mergeWork(d){
   const save=()=>{applyingRemote=true;try{store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);store.set('dm_sales',sales);store.set('dm_skip',skipped);store.set('dm_pallets',pallets);store.set('dm_carton',carton);store.set('dm_cartons',cartons);store.set('dm_epoch',epoch);try{localStorage.setItem('dm_meta',JSON.stringify(META))}catch(e){}}finally{applyingRemote=false}};
   const addRemoteItems=()=>{if(db&&d.added){let ch=false;for(const [k,it] of Object.entries(d.added))if(!db.items[k]){db.items[k]=it;ch=true}if(ch){applyingRemote=true;try{store.set('dm_items',db)}finally{applyingRemote=false}}}};
   if(re.ts>le.ts&&re.id!==le.id){   // במכשיר אחר בוצע איפוס אחרי הנתונים שלנו — לוקחים את שלו
+    if(log.length||Object.keys(handled).length||sales.length)bkSnap('לפני קבלת איפוס/שחזור ממכשיר אחר',true);
     epoch=re;META=d.meta||{t:{},tl:[],ts:[]};log=(d.log||[]).map(l=>l.id?l:Object.assign(l,{id:newId()}));moves=d.moves||{};handled=d.handled||{};sales=d.sales||[];skipped=d.skipped||[];
-    pallets=Object.assign({cur:1,closed:{}},d.pallets||{});carton=('carton' in d)?d.carton:null;cartons=d.cartons||[];save();addRemoteItems();return false;
+    pallets=Object.assign({cur:1,closed:{}},d.pallets||{});carton=('carton' in d)?d.carton:null;cartons=d.cartons||[];save();addRemoteItems();last=null;force=null;return false;
   }
   if(re.ts<le.ts&&re.id!==le.id)return true;   // הנתונים בשרת ישנים מהאיפוס שלנו — שולחים את שלנו
   const rm=d.meta||{t:{},tl:[],ts:[]};
@@ -1623,6 +1633,67 @@ $('sPull').onclick=async()=>{await pullList(true);await pullWork(true)};
 $('sPush').onclick=()=>pushList();
 $('sAuto').onchange=()=>{sync.auto=$('sAuto').checked;store.set('dm_sync',sync)};
 $('sQrBox').addEventListener('toggle',renderSyncQr);
+
+/* ---------- גיבוי ושחזור ---------- */
+// גיבויים אוטומטיים נשמרים ב-IndexedDB (מקום גדול, לא פוגע בזיכרון של האפליקציה)
+const BK_KEEP=15;let bkSig='';
+const bkOpen=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('dm_backup',1);r.onupgradeneeded=()=>{r.result.createObjectStore('snaps',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const bkTx=(mode,fn)=>bkOpen().then(d=>new Promise((res,rej)=>{const t=d.transaction('snaps',mode),st=t.objectStore('snaps');let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>{d.close();res(out)};t.onerror=()=>{d.close();rej(t.error)}}));
+const bkAll=()=>bkTx('readonly',st=>st.getAll()).then(a=>(a||[]).sort((x,y)=>y.id-x.id)).catch(()=>[]);
+const bkSummary=w=>({scans:(w.log||[]).length,moved:Object.keys(w.handled||{}).length,sales:(w.sales||[]).length,pallets:Math.max(0,((w.pallets||{}).cur||1)-(Object.keys(w.handled||{}).length?0:1))});
+function bkPayload(){return{app:'dead-stock-scanner',kind:'backup',v:1,at:new Date().toISOString(),atStr:now(),by:devId,list:db,work:workPayload()}}
+const bkSigOf=b=>JSON.stringify([b.work.log.length,(b.work.log[b.work.log.length-1]||{}).id,Object.keys(b.work.handled).length,JSON.stringify(b.work.moves).length,b.work.sales.length,(b.work.pallets||{}).cur,(b.work.cartons||[]).length,b.list&&b.list.loadedAt]);
+// צילום מצב: הנתונים נלקחים מיד (סינכרונית), הכתיבה ל-IndexedDB אחר כך
+function bkSnap(reason,force){
+  try{const b=bkPayload();const sg=bkSigOf(b);if(!force&&sg===bkSig)return Promise.resolve(false);
+    if(!b.work.log.length&&!Object.keys(b.work.handled).length&&!b.work.sales.length&&!force)return Promise.resolve(false);
+    bkSig=sg;const rec={id:Date.now(),reason,b};
+    return bkTx('readwrite',st=>{st.put(rec)}).then(()=>bkAll()).then(a=>{const old=a.slice(BK_KEEP);return old.length?bkTx('readwrite',st=>{old.forEach(o=>st.delete(o.id))}):null}).then(()=>{if($('bkAutoBox').open)renderBk();return true}).catch(e=>{noteErr('גיבוי אוטומטי נכשל: '+(e&&e.message||e));return false});
+  }catch(e){noteErr('גיבוי אוטומטי נכשל: '+e.message);return Promise.resolve(false)}
+}
+const bkName=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `גיבוי_מלאי_מת_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.json`};
+const bkFileOf=(b,name)=>new File([JSON.stringify(b)],name||bkName(),{type:'application/json'});
+$('bkNow').onclick=()=>{const b=bkPayload();bkSnap('גיבוי ידני',true);try{localStorage.setItem('dm_lastbk',now())}catch(e){}saveFile(bkFileOf(b),'הגיבוי נשמר בהורדות');renderBkInfo()};
+$('bkRestore').onclick=()=>$('bkFile').click();
+$('bkFile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();
+  r.onload=()=>{let b;try{b=JSON.parse(r.result)}catch(err){toast('הקובץ לא תקין — לא קובץ גיבוי');return}askRestore(b,'קובץ: '+f.name)};r.onerror=()=>toast('קריאת הקובץ נכשלה');r.readAsText(f)};
+function bkValid(b){return b&&b.app==='dead-stock-scanner'&&b.kind==='backup'&&b.work&&typeof b.work==='object'&&Array.isArray(b.work.log||[])}
+function askRestore(b,src){
+  if(!bkValid(b)){toast('זה לא קובץ גיבוי של אפליקציית מלאי מת');return}
+  const B=bkSummary(b.work),C=bkSummary(workPayload());
+  ask('לשחזר את הגיבוי?',`${src} · מתאריך ${b.atStr||b.at}\nבגיבוי: ${B.scans} סריקות · ${B.moved} הועברו · ${B.sales} מכירות${b.list&&b.list.items?` · רשימה של ${Object.keys(b.list.items).length} פריטים`:''}\nעכשיו במכשיר: ${C.scans} סריקות · ${C.moved} הועברו · ${C.sales} מכירות\n\nהנתונים הנוכחיים יוחלפו בגיבוי — גם במכשירים המסונכרנים. לפני השחזור נשמר גיבוי אוטומטי של המצב הנוכחי, כך שאפשר לחזור אליו.`,'שחזר',()=>applyBackup(b));
+}
+async function applyBackup(b){
+  await bkSnap('לפני שחזור',true);
+  const w=b.work;
+  applyingRemote=true;
+  try{
+    if(b.list&&b.list.items){db=b.list;store.set('dm_items',db)}
+    if(db&&w.added){for(const [k,it] of Object.entries(w.added))if(!db.items[k])db.items[k]=it;store.set('dm_items',db)}
+    epoch={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now()};
+    META=w.meta&&w.meta.t?w.meta:{t:{},tl:[],ts:[]};
+    log=(w.log||[]).map(l=>l.id?l:Object.assign(l,{id:newId()}));moves=w.moves||{};handled=w.handled||{};sales=w.sales||[];skipped=w.skipped||[];
+    pallets=Object.assign({cur:1,closed:{}},w.pallets||{});carton=w.carton||null;cartons=w.cartons||[];
+    store.set('dm_log',log);store.set('dm_moves',moves);store.set('dm_done',handled);store.set('dm_sales',sales);store.set('dm_skip',skipped);store.set('dm_pallets',pallets);store.set('dm_carton',carton);store.set('dm_cartons',cartons);store.set('dm_epoch',epoch);
+    try{localStorage.setItem('dm_meta',JSON.stringify(META))}catch(e){}
+  }finally{applyingRemote=false}
+  last=null;force=null;rOk=null;rMsg=null;try{saleKey=null;saleMsg=null}catch(e){}
+  renderAll();bkSig='';
+  if(sync.token&&sync.repo){if(b.list&&b.list.items)pushList();onWorkChange()}
+  toast(`השחזור הושלם · ${log.length} סריקות · ${Object.keys(handled).length} הועברו`);beep([[900,.12],[1300,.15]]);
+}
+function renderBkInfo(){let l='';try{l=localStorage.getItem('dm_lastbk')||''}catch(e){}$('bkInfo').textContent=`הגיבוי שומר את הרשימה ואת כל העבודה: סריקות, העברות, משטחים, מכירות וקרטונים. בנוסף נשמר גיבוי אוטומטי במכשיר כל 10 דקות ולפני כל איפוס/שחזור.${l?' · גיבוי אחרון לקובץ: '+l:' · עדיין לא נשמר גיבוי לקובץ'}`}
+async function renderBk(){
+  const a=await bkAll();const el=$('bkList');
+  el.innerHTML=a.length?a.map(r=>{const s=bkSummary(r.b.work);return `<div class="pal" style="padding:8px 10px"><b style="font-size:14px">${esc(r.b.atStr||'')}</b><small>${esc(r.reason)} · ${s.scans} סריקות · ${s.moved} הועברו · ${s.sales} מכירות</small><div class="acts"><button class="btn sec" type="button" data-bkr="${r.id}" style="height:38px">שחזר</button><button class="btn sec" type="button" data-bkd="${r.id}" style="height:38px">שמור לקובץ</button></div></div>`}).join(''):'<div class="empty">עדיין אין גיבויים אוטומטיים</div>';
+}
+$('bkAutoBox').addEventListener('toggle',()=>{if($('bkAutoBox').open)renderBk()});
+$('bkList').addEventListener('click',async e=>{const r=e.target.closest('[data-bkr],[data-bkd]');if(!r)return;const id=+(r.dataset.bkr||r.dataset.bkd);const a=await bkAll();const rec=a.find(x=>x.id===id);if(!rec)return;
+  if(r.dataset.bkr)askRestore(rec.b,'גיבוי אוטומטי ('+rec.reason+')');else saveFile(bkFileOf(rec.b,bkName().replace('.json','_אוטומטי.json')),'הגיבוי נשמר בהורדות')});
+renderBkInfo();
+setTimeout(()=>bkSnap('פתיחת האפליקציה'),4000);
+setInterval(()=>bkSnap('אוטומטי'),10*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bkSnap('אוטומטי')});
 const pollAll=async()=>{if(document.hidden||!sync.token)return;await pullList(false);if(sync.wdirty&&!wTimer&&!wPushing){await pushWork()}else await pullWork(false)};
 addEventListener('online',()=>{if(sync.token)pollAll()});
 setInterval(pollAll,20000);
